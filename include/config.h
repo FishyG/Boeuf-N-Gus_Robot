@@ -4,13 +4,16 @@
 // =============================================================================
 // Stubs : 1 = fausse version, 0 = vrai materiel
 // =============================================================================
-// Chaque responsable ajoute ICI le drapeau de son module (STUB_COMMANDE,
-// STUB_INGREDIENTS, STUB_DEL). platformio.ini peut les forcer (d'ou les #ifndef).
+// Chaque responsable ajoute ICI le drapeau de son module (STUB_INGREDIENTS,
+// STUB_DEL). platformio.ini peut les forcer (d'ou les #ifndef).
 #ifndef STUB_COULEUR
 #define STUB_COULEUR 0 
 #endif
 #ifndef STUB_SUIVEUR
 #define STUB_SUIVEUR 0
+#endif
+#ifndef STUB_COMMANDE
+#define STUB_COMMANDE 0  // 1 : la recette de CHEF_DEMO arrive seule, sans manette
 #endif
 
 // =============================================================================
@@ -45,6 +48,8 @@
 // LibRobus utilise deja : IR 37, Serial2 (Bluetooth), Serial3 (audio).
 // Chaque responsable ajoute ICI les broches de son module (PIN_xxx).
 // Capteur de couleur TCS34725 : I2C (SDA 20, SCL 21), pas de broche a choisir.
+// Manette : recepteur IR de LibRobUS (broche 37), messages NEC.
+#define ADRESSE_MANETTE   0x17
 // Suiveur de ligne : 3 capteurs analogiques, vus de dessus robot vers l'avant.
 #define PIN_LIGNE_GAUCHE  A1
 #define PIN_LIGNE_CENTRE  A2
@@ -96,15 +101,10 @@
 #define STUB_DUREE_SEGMENT   1500UL
 #define STUB_LARGEUR_STATION 300UL
 
-// =============================================================================
-// Demo (TEMPORAIRE : en attendant les modules commande et ingredients de Lyevan)
-// =============================================================================
-// Recette de Patrick, dans l'ordre de prise (du bas vers le haut).
-// 2 boulettes et 2 tomates : le robot doit revenir en arriere.
-#define RECETTE_DEMO \
-    {ING_PAIN_SOUS, ING_TOMATE, ING_VIANDE, ING_TOMATE, ING_VIANDE, ING_FROMAGE, ING_PAIN}
-#define NB_RECETTE_DEMO      7
-#define DELAI_COMMANDE_DEMO  2000UL   // ms avant de lancer la demo
+#define CHEF_DEMO            2        // stub de commande : Patrick (2 boulettes, 2 tomates)
+#define DELAI_COMMANDE_DEMO  2000UL   // ms avant que le stub envoie la commande
+
+// TEMPORAIRE : en attendant le bras (module ingredients)
 #ifndef DUREE_PRISE_DEMO
 #define DUREE_PRISE_DEMO     3000UL   // ms sur une bonne station
 #endif

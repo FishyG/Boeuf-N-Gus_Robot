@@ -1,22 +1,24 @@
 #pragma once
-#include "..\include\ingredients.h"
-#include <arduino.h>
+#include "config.h"
+#include "types.h"
 
-const uint8_t ADRESSE_ATTENDUE = 0x17;
+// Module commande : la manette lit une carte RFID et envoie par IR
+// (NEC, adresse ADRESSE_MANETTE) le numero du chef. Le robot retrouve la
+// recette de ce chef.
 
-// ======= Module commande =======
-// Role : Reconnaitre chaque commandes a partir de l'adresse RFID et lister les ingredients
+void commande_init();
 
-// Recoit le id scanne et modifie chef_actuel pour qu'il contienne la structure du chef
-/* UID_scanne est l'id de la carte qui vient d'etre scanne
-chefs[] est la liste de toute les structures de chef
-chef_actuel est le chef qui a ete scanne */
-int trouver_chef(int commande);
+// Non bloquant. true si une commande valide vient d'arriver : c contient la
+// recette dans l'ordre de prise (pain du dessous en premier).
+bool commande_recue(Commande& c);
 
-// Recoit le chef actuel et remplit le tableau d'ingredients (taille 8)
-/* chef_actuel est la structure qui contient le chef scanne
-ingredients est la liste d'igredient (du bas au dessus) de la recette en cours */
-void extraire_ingredients(int chef_actuel, int ingredients[8]);
+// Les etapes de commande_recue(), publiques pour test_commande :
+// Numero du chef recu par IR (1 = Bob ... 6 = Plankton), ou -1 si rien ou
+// message invalide (mauvaise adresse, message abime).
+int commande_lire_ir();
 
+// Recette du chef dans l'ordre de prise. false si le numero est inconnu.
+bool commande_recette(int chef, Commande& c);
 
-int lireCommandeIR();
+// Nom du chef pour les logs, "?" si inconnu.
+const char* commande_nom_chef(int chef);

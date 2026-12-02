@@ -4,10 +4,10 @@
 #include <LibRobus.h>
 
 #include "arret_robot.h"
+#include "commande.h"
 #include "config.h"
 #include "couleur.h"
 #include "suiveur_ligne.h"
-// TODO(Lyevan)      : #include "commande.h"
 // TODO(Lyevan)      : #include "ingredients.h"
 // TODO(Christian)   : #include "del_rgb.h"
 
@@ -30,8 +30,6 @@ static Sens sens = SENS_AVANT;
 static Commande commande = {};
 static uint8_t nb_pris = 0;
 
-static const Commande COMMANDE_DEMO = {RECETTE_DEMO, NB_RECETTE_DEMO};  // TEMPORAIRE (Lyevan)
-static bool demo_faite = false;  // TEMPORAIRE : la demo ne roule qu'une fois
 
 static void changer_etat(Etat nouvel) {
     LOG(String("-> ") + NOMS_ETATS[nouvel]);
@@ -66,7 +64,7 @@ void etats_init() {
     couleur_init();
     arret_init();
     suiveur_init();
-    // TODO(Lyevan)      : commande_init();
+    commande_init();
     // TODO(Lyevan)      : ingredients_init();
     // TODO(Christian)   : del_init();
     changer_etat(ATTENTE_COMMANDE);
@@ -76,10 +74,7 @@ void etats_executer() {
     switch (etat) {
         case ATTENTE_COMMANDE:
             // TODO(Christian) : del_afficher(DEL_ATTENTE);
-            // TODO(Lyevan)    : if (commande_disponible()) { commande = commande_lire(); ... }
-            if (!demo_faite && millis() - t_entree >= DELAI_COMMANDE_DEMO) {  // TEMPORAIRE
-                demo_faite = true;
-                commande = COMMANDE_DEMO;
+            if (commande_recue(commande)) {
                 nb_pris = 0;
                 changer_etat(DECISION);
             }

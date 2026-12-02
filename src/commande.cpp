@@ -1,62 +1,82 @@
-#include "..\include\commande.h"
+#include "commande.h"
+
 #include <LibRobus.h>
 
-static int chef_actuel;
+#include "recettes.h"
 
-int trouver_chef(int commande) {
-
-    for (int i = 0; i <= NOMBRE_CHEFS; i++) {
-        if (commande-1 == i ) {
-            chef_actuel = i;
-        }
-    }
-    return chef_actuel;
-}
-static int trouver_taille(int taille_max){
-	int taille=0;
-	for ( int i=0; i< taille_max; i++){
-		if (liste_chefs[chef_actuel][i] != 0){
-			taille++;
-		}
-	}
-	return taille;
+const char* commande_nom_chef(int chef) {
+    return (chef >= 1 && chef <= NB_CHEFS) ? NOMS_CHEFS[chef - 1] : "?";
 }
 
-void extraire_ingredients(int chef_actuel, int ingredients[8]) {
-    int taille_actuelle = trouver_taille(INGREDIENTS_MAX);
-    for (int i = 0; i < taille_actuelle; i++) {
-        ingredients[i] = liste_chefs[chef_actuel][taille_actuelle - 1 - i];
-    }
-    for(int i =0; i<taille_actuelle;i++){
-		Serial.print(i + 1);
-        Serial.print(". ");
-        Serial.println(ingredients[i]);
-    }
+bool commande_recette(int chef, Commande& c) {
+    if (chef < 1 || chef > NB_CHEFS) return false;
+    const Ingredient* recette = RECETTES[chef - 1];
+    uint8_t n = 0;
+    while (n < MAX_INGREDIENTS && recette[n] != ING_AUCUN) n++;
+    for (uint8_t i = 0; i < n; i++) c.liste[i] = recette[n - 1 - i];  // du bas vers le haut
+    c.nb = n;
+    return true;
 }
 
-int lireCommandeIR() {
+static void afficher(int chef, const Commande& c) {
+    LOG(String("Commande : ") + commande_nom_chef(chef) + " (" + c.nb + " ingredients)");
+    for (uint8_t i = 0; i < c.nb; i++) LOG(String("  ") + (i + 1) + ". " + nom_ingredient(c.liste[i]));
+}
+
+#if STUB_COMMANDE
+// =============================================================================
+// Fausse version : la recette de CHEF_DEMO arrive DELAI_COMMANDE_DEMO apres le
+// demarrage, une seule fois. Pas besoin de manette.
+// =============================================================================
+static unsigned long t_init = 0;
+static bool envoyee = false;
+
+void commande_init() {
+    t_init = millis();
+    envoyee = false;
+}
+
+int commande_lire_ir() {
+    if (envoyee || millis() - t_init < DELAI_COMMANDE_DEMO) return -1;
+    envoyee = true;
+    return CHEF_DEMO;
+}
+
+#else
+// =============================================================================
+// Vraie version : message NEC de 32 bits recu par LibRobUS (REMOTE_read).
+//   adresse | ~adresse | commande | ~commande
+// =============================================================================
+void commande_init() {}  // le recepteur IR est demarre par BoardInit()
+
+int commande_lire_ir() {
     uint32_t message = REMOTE_read();
+    if (message == 0 || message == 0xFFFFFFFF) return -1;  // rien, ou touche maintenue
 
-    if (message == 0 || message == 0xFFFFFFFF) {
+    uint8_t adresse = (message >> 24) & 0xFF;
+    uint8_t adresse_inv = (message >> 16) & 0xFF;
+    uint8_t numero = (message >> 8) & 0xFF;
+    uint8_t numero_inv = message & 0xFF;
+
+    if (adresse != (uint8_t)~adresse_inv || numero != (uint8_t)~numero_inv) {
+        LOG("IR : message abime");
         return -1;
     }
-
-    uint8_t adresse     = (message >> 24) & 0xFF;
-    uint8_t adresseInv  = (message >> 16) & 0xFF;
-    uint8_t commande    = (message >> 8) & 0xFF;
-    uint8_t commandeInv = message & 0xFF;
-
-    // Integrite du message
-    if (adresse != (uint8_t)~adresseInv || commande != (uint8_t)~commandeInv) {
-        Serial.println(" -> message non-integre");
+    if (adresse != ADRESSE_MANETTE) {
+        LOG("IR : mauvaise adresse");
         return -1;
     }
+    return numero;
+}
+#endif
 
-    // Bonne adresse?
-    if (adresse != ADRESSE_ATTENDUE) {
-        Serial.println(" -> mauvaise adresse");
-        return -1;
+bool commande_recue(Commande& c) {
+    int chef = commande_lire_ir();
+    if (chef < 0) return false;
+    if (!commande_recette(chef, c)) {
+        LOG(String("IR : chef inconnu ") + chef);
+        return false;
     }
-
-    return commande;
+    afficher(chef, c);
+    return true;
 }
