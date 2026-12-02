@@ -3,7 +3,7 @@
 
 enum Ingredient : uint8_t {
     ING_AUCUN = 0,
-    ING_PAIN,
+    ING_PAIN_DESSUS,
     ING_PAIN_SOUS, 
     ING_FROMAGE,
     ING_VIANDE,
@@ -51,7 +51,7 @@ inline const char* nom_couleur(Couleur c) {
 }
 
 inline const char* nom_ingredient(Ingredient i) {
-    static const char* const NOMS[] = {"AUCUN",  "PAIN",   "PAIN_SOUS", "FROMAGE", "VIANDE",
+    static const char* const NOMS[] = {"AUCUN",  "PAIN_DESSUS", "PAIN_SOUS", "FROMAGE", "VIANDE",
                                        "TOMATE", "OIGNON", "CORNICHON", "SALADE"};
     return i < NB_INGREDIENTS ? NOMS[i] : "?";
 }

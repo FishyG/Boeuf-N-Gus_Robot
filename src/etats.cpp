@@ -8,7 +8,6 @@
 #include "config.h"
 #include "couleur.h"
 #include "suiveur_ligne.h"
-// TODO(Lyevan)      : #include "ingredients.h"
 // TODO(Christian)   : #include "del_rgb.h"
 
 // L'enum Etat reste ici : aucun autre module n'en a besoin.
@@ -65,7 +64,6 @@ void etats_init() {
     arret_init();
     suiveur_init();
     commande_init();
-    // TODO(Lyevan)      : ingredients_init();
     // TODO(Christian)   : del_init();
     changer_etat(ATTENTE_COMMANDE);
 }

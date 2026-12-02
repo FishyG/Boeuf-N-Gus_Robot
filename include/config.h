@@ -23,24 +23,25 @@
 // couleur ne dit pas OU est le robot, arret_robot COMPTE les stations.
 // L'alternance sert de verification (meme couleur 2 fois = station manquee).
 //
-//   position :  0      1       2        3       4       5       6          7
-//   couleur  :  BLEU   ROUGE   BLEU     ROUGE   BLEU    ROUGE   BLEU       ROUGE
-//   station  :  pains  viande  fromage  salade  tomate  oignon  cornichon  client
-#define NB_STATIONS        8
+//   position :  0          1       2        3       4       5       6          7            8
+//   couleur  :  BLEU       ROUGE   BLEU     ROUGE   BLEU    ROUGE   BLEU       ROUGE        BLEU
+//   station  :  pain sous  viande  fromage  salade  tomate  oignon  cornichon  pain dessus  client
+#define NB_STATIONS        9
 #define POSITION_DEPART    -1  // -1 = le robot part AVANT la 1re station
 
-#define COULEUR_STATION_PAIRE    COULEUR_BLEU   // positions 0, 2, 4, 6
+#define COULEUR_STATION_PAIRE    COULEUR_BLEU   // positions 0, 2, 4, 6, 8
 #define COULEUR_STATION_IMPAIRE  COULEUR_ROUGE  // positions 1, 3, 5, 7
 #define COULEUR_STATION(pos)     ((pos) % 2 == 0 ? COULEUR_STATION_PAIRE : COULEUR_STATION_IMPAIRE)
 
-#define POS_PAIN       0
-#define POS_VIANDE     1
-#define POS_FROMAGE    2
-#define POS_SALADE     3
-#define POS_TOMATE     4
-#define POS_OIGNON     5
-#define POS_CORNICHON  6
-#define POS_CLIENT     7
+#define POS_PAIN_SOUS    0
+#define POS_VIANDE       1
+#define POS_FROMAGE      2
+#define POS_SALADE       3
+#define POS_TOMATE       4
+#define POS_OIGNON       5
+#define POS_CORNICHON    6
+#define POS_PAIN_DESSUS  7
+#define POS_CLIENT       8
 
 // =============================================================================
 // Broches (A AJUSTER selon le cablage)
