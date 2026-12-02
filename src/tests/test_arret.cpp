@@ -15,7 +15,7 @@
 
 // Recette de Patrick, ordre de prise (du bas vers le haut)
 static const Ingredient RECETTE[] = {ING_PAIN_SOUS, ING_TOMATE, ING_VIANDE, ING_TOMATE,
-                                     ING_VIANDE,    ING_FROMAGE, ING_PAIN};
+                                     ING_VIANDE,    ING_FROMAGE, ING_PAIN_DESSUS};
 static const uint8_t NB = sizeof(RECETTE) / sizeof(RECETTE[0]);
 
 // Le robot quitte sa station (ligne) puis voit la couleur de la station suivante.
@@ -46,7 +46,7 @@ static void tester_recette() {
         LOG_VAL("  arrive a", arret_position());
         LOG_VAL("  action", arret_nom_action(a));
     }
-    // Attendu : positions 0, 4, 1, 4, 1, 2, 0 (PRENDRE), puis 7 (LIVRER)
+    // Attendu : positions 0, 4, 1, 4, 1, 2, 7 (PRENDRE), puis 8 (LIVRER)
 }
 
 static void tester_station_manquee() {
