@@ -16,15 +16,15 @@ static bool vu_ruban = false;
 
 static int8_t position_de(Ingredient ing) {
     switch (ing) {
-        case ING_PAIN:
-        case ING_PAIN_SOUS: return POS_PAIN;
-        case ING_VIANDE:    return POS_VIANDE;
-        case ING_FROMAGE:   return POS_FROMAGE;
-        case ING_SALADE:    return POS_SALADE;
-        case ING_TOMATE:    return POS_TOMATE;
-        case ING_OIGNON:    return POS_OIGNON;
-        case ING_CORNICHON: return POS_CORNICHON;
-        default:            return HORS_PARCOURS;
+        case ING_PAIN_SOUS:    return POS_PAIN_SOUS;
+        case ING_PAIN_DESSUS:  return POS_PAIN_DESSUS;
+        case ING_VIANDE:       return POS_VIANDE;
+        case ING_FROMAGE:      return POS_FROMAGE;
+        case ING_SALADE:       return POS_SALADE;
+        case ING_TOMATE:       return POS_TOMATE;
+        case ING_OIGNON:       return POS_OIGNON;
+        case ING_CORNICHON:    return POS_CORNICHON;
+        default:               return HORS_PARCOURS;
     }
 }
 
