@@ -4,6 +4,7 @@
 
 #include "Commandes_Robot.h"
 #include "Deplacement_Robot.h"
+#include "Capteur_IR_Robot.h"
 #include <Arduino.h>
 #include "LibRobus.h"
 
@@ -25,6 +26,8 @@ bool Fait;
 
         ENCODER_Reset(LEFT);
         ENCODER_Reset(RIGHT);
+
+        Initialisation_Capteur_IR();
 
         Arret();
 
