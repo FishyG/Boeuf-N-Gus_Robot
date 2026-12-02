@@ -52,29 +52,27 @@ static void tester_recette() {
 static void tester_station_manquee() {
     LOG("== Station manquee ==");
     arret_init();
-    passer_une_station(SENS_AVANT);  // position 0, ROUGE
-    // Le capteur rate la station 1 (BLEU) et voit la 2 (ROUGE) :
+    passer_une_station(SENS_AVANT);  // position 0
+    // Le capteur rate la station 1 et voit la 2 (meme couleur que la 0) :
     arret_nouvelle_station(COULEUR_AUCUNE, SENS_AVANT);
     arret_nouvelle_station(COULEUR_STATION(2), SENS_AVANT);
     LOG_VAL("position (attendu 2)", arret_position());
 }
 
-// Lectures vues par le robot apres son arret sur le ROUGE 4, en reculant.
 static void reculer_depuis_4(const Couleur* lu, uint8_t nb, const char* cas) {
     arret_init();
-    for (uint8_t i = 0; i < 5; i++) passer_une_station(SENS_AVANT);  // position 4, ROUGE
+    for (uint8_t i = 0; i < 5; i++) passer_une_station(SENS_AVANT);
     for (uint8_t i = 0; i < nb; i++) arret_nouvelle_station(lu[i], SENS_ARRIERE);
     LOG_VAL(cas, arret_position());
 }
 
 static void tester_depassement() {
     LOG("== Arret sur ou apres le ruban, puis recul ==");
-    // Arrete APRES le ruban : 1re lecture encore ROUGE (anti-rebond), puis il
-    // repasse sur le ROUGE 4 avant d'arriver au BLEU 3 (log du 25 nov.).
-    const Couleur apres[] = {COULEUR_ROUGE, COULEUR_AUCUNE, COULEUR_ROUGE, COULEUR_AUCUNE, COULEUR_BLEU};
+    const Couleur C4 = COULEUR_STATION(4);
+    const Couleur C3 = COULEUR_STATION(3);
+    const Couleur apres[] = {C4, COULEUR_AUCUNE, C4, COULEUR_AUCUNE, C3};
     reculer_depuis_4(apres, 5, "apres le ruban (attendu 3)");
-    // Arrete SUR le ruban : il le quitte, puis arrive au BLEU 3.
-    const Couleur dessus[] = {COULEUR_ROUGE, COULEUR_AUCUNE, COULEUR_BLEU};
+    const Couleur dessus[] = {C4, COULEUR_AUCUNE, C3};
     reculer_depuis_4(dessus, 3, "sur le ruban (attendu 3)");
 }
 
