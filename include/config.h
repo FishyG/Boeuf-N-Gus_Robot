@@ -21,13 +21,13 @@
 // L'alternance sert de verification (meme couleur 2 fois = station manquee).
 //
 //   position :  0      1       2        3       4       5       6          7
-//   couleur  :  ROUGE  BLEU    ROUGE    BLEU    ROUGE   BLEU    ROUGE      BLEU
+//   couleur  :  BLEU   ROUGE   BLEU     ROUGE   BLEU    ROUGE   BLEU       ROUGE
 //   station  :  pains  viande  fromage  salade  tomate  oignon  cornichon  client
 #define NB_STATIONS        8
 #define POSITION_DEPART    -1  // -1 = le robot part AVANT la 1re station
 
-#define COULEUR_STATION_PAIRE    COULEUR_ROUGE  // positions 0, 2, 4, 6
-#define COULEUR_STATION_IMPAIRE  COULEUR_BLEU   // positions 1, 3, 5, 7
+#define COULEUR_STATION_PAIRE    COULEUR_BLEU   // positions 0, 2, 4, 6
+#define COULEUR_STATION_IMPAIRE  COULEUR_ROUGE  // positions 1, 3, 5, 7
 #define COULEUR_STATION(pos)     ((pos) % 2 == 0 ? COULEUR_STATION_PAIRE : COULEUR_STATION_IMPAIRE)
 
 #define POS_PAIN       0
