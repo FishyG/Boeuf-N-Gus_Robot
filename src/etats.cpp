@@ -64,8 +64,10 @@ void etats_init() {
     arret_init();
     suiveur_init();
     commande_init();
+    spatule_init();
     // TODO(Christian)   : del_init();
     changer_etat(ATTENTE_COMMANDE);
+    spatule_init();
 }
 
 void etats_executer() {

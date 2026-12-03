@@ -1,4 +1,5 @@
 #pragma once
+#include "spatule.h"
 
 void etats_init();
 
