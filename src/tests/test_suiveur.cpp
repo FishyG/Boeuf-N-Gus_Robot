@@ -5,11 +5,11 @@
 //   bumper DROIT   : recommencer la calibration
 //
 // Calibration de SEUIL_LIGNE (a refaire si la surface ou la hauteur change) :
-// robot arrete, le glisser a la main d'un cote a l'autre de la ligne pour
-// que chaque capteur passe sur le blanc ET sur le noir. Le programme garde
-// le min (blanc) et le max (noir) de chaque capteur et affiche le seuil
-// conseille : le milieu entre le blanc le plus fonce et le noir le plus pale.
-// Le copier dans SEUIL_LIGNE (config.h).
+// robot arrete et pose au sol, au moins un capteur sur la ligne (le glisser
+// d'un cote a l'autre, c'est encore mieux). Le programme garde le min (blanc)
+// et le max (noir) de chaque capteur et affiche le seuil conseille : le milieu
+// entre le blanc et le noir. Le copier dans SEUIL_LIGNE (config.h).
+// Ne pas soulever le robot pendant la calibration.
 
 #include <LibRobus.h>
 
