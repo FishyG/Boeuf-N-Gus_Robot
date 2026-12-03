@@ -73,7 +73,7 @@
 #define BIP_LIVRE_DUREE      1000  // ms
 
 // Suiveur de ligne
-#define SEUIL_LIGNE          470     // milieu blanc/noir (coroplast ~25, ruban noir ~470), voir test_suiveur
+#define SEUIL_LIGNE          250     // milieu blanc/noir (coroplast ~25, ruban noir ~470), voir test_suiveur
 #define GAIN_SUIVEUR         1.0f    // force de la correction (plus haut = tourne plus fort)
 #define DUREE_LIGNE_PERDUE   2000UL  // ms sans voir la ligne : ERREUR
 #define DELAI_RECHERCHE_LIGNE 500UL  // ms tout droit avant de chercher (ruban sur la ligne)
