@@ -4,9 +4,11 @@
 #include <LibRobus.h>
 
 #include "arret_robot.h"
+#include "bouton.h"
 #include "commande.h"
 #include "config.h"
 #include "couleur.h"
+#include "ecran.h"
 #include "suiveur_ligne.h"
 // TODO(Christian)   : #include "del_rgb.h"
 
@@ -28,6 +30,7 @@ static unsigned long t_entree = 0;
 static Sens sens = SENS_AVANT;
 static Commande commande = {};
 static uint8_t nb_pris = 0;
+static bool en_pause = false;
 
 
 static void changer_etat(Etat nouvel) {
@@ -64,11 +67,30 @@ void etats_init() {
     arret_init();
     suiveur_init();
     commande_init();
+    ecran_init();
+    bouton_init();
     // TODO(Christian)   : del_init();
     changer_etat(ATTENTE_COMMANDE);
 }
 
+static bool gerer_pause() {
+    if (bouton_appuye()) {
+        en_pause = !en_pause;
+        LOG(en_pause ? "PAUSE" : "REPRISE");
+        if (en_pause) {
+            suiveur_arreter();
+            ecran_dormir();
+        } else {
+            t_entree = millis();
+        }
+    }
+    return en_pause;
+}
+
 void etats_executer() {
+    if (gerer_pause()) return;
+    ecran_animer();
+
     switch (etat) {
         case ATTENTE_COMMANDE:
             // TODO(Christian) : del_afficher(DEL_ATTENTE);
