@@ -2,9 +2,14 @@
 //   bumper AVANT   : suivre la ligne en avant
 //   bumper ARRIERE : suivre la ligne en marche arriere
 //   bumper GAUCHE  : arreter
+//   bumper DROIT   : recommencer la calibration
 //
-// Affiche les 3 capteurs 4 fois par seconde : sur la ligne > SEUIL_LIGNE,
-// a cote < SEUIL_LIGNE. Ajuster SEUIL_LIGNE et GAIN_SUIVEUR dans config.h.
+// Calibration de SEUIL_LIGNE (a refaire si la surface ou la hauteur change) :
+// robot arrete, le glisser a la main d'un cote a l'autre de la ligne pour
+// que chaque capteur passe sur le blanc ET sur le noir. Le programme garde
+// le min (blanc) et le max (noir) de chaque capteur et affiche le seuil
+// conseille : le milieu entre le blanc le plus fonce et le noir le plus pale.
+// Le copier dans SEUIL_LIGNE (config.h).
 
 #include <LibRobus.h>
 
@@ -13,6 +18,16 @@
 
 static bool en_route = false;
 static Sens sens = SENS_AVANT;
+
+static const uint8_t PINS[3] = {PIN_LIGNE_GAUCHE, PIN_LIGNE_CENTRE, PIN_LIGNE_DROITE};
+static int mini[3], maxi[3];
+
+static void calibration_reset() {
+    for (uint8_t i = 0; i < 3; i++) {
+        mini[i] = 1023;
+        maxi[i] = 0;
+    }
+}
 
 static void lire_bumpers() {
     if (ROBUS_IsBumper(FRONT)) {
@@ -30,23 +45,45 @@ static void lire_bumpers() {
         suiveur_arreter();
         LOG("ARRET");
     }
+    if (ROBUS_IsBumper(RIGHT)) {
+        calibration_reset();
+        LOG("Calibration recommencee");
+    }
 }
 
 static void afficher_capteurs() {
+    int val[3];
+    for (uint8_t i = 0; i < 3; i++) {
+        val[i] = analogRead(PINS[i]);
+        mini[i] = min(mini[i], val[i]);
+        maxi[i] = max(maxi[i], val[i]);
+    }
+
     static unsigned long t = 0;
     if (millis() - t < 250) return;
     t = millis();
-    Serial.print("gauche ");
-    Serial.print(analogRead(PIN_LIGNE_GAUCHE));
-    Serial.print("  centre ");
-    Serial.print(analogRead(PIN_LIGNE_CENTRE));
-    Serial.print("  droite ");
-    Serial.println(analogRead(PIN_LIGNE_DROITE));
+    int blanc = max(max(mini[0], mini[1]), mini[2]);
+    int noir = min(min(maxi[0], maxi[1]), maxi[2]);
+    for (uint8_t i = 0; i < 3; i++) {
+        Serial.print(i == 0 ? "G " : i == 1 ? "  C " : "  D ");
+        Serial.print(val[i]);
+        Serial.print(" [");
+        Serial.print(mini[i]);
+        Serial.print("-");
+        Serial.print(maxi[i]);
+        Serial.print("]");
+    }
+    Serial.print("  seuil conseille ");
+    Serial.print((blanc + noir) / 2);
+    Serial.print(" (actuel ");
+    Serial.print(SEUIL_LIGNE);
+    Serial.println(")");
 }
 
 void setup() {
     BoardInit();
     suiveur_init();
+    calibration_reset();
     LOG("test_suiveur : bumper AVANT / ARRIERE pour partir, GAUCHE pour arreter");
 }
 
