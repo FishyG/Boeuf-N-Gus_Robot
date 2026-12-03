@@ -16,45 +16,9 @@ void setup()
   pinMode(BLEU, OUTPUT);
 }
 
-void test_ledrgb()
-{
-  //Serial.println(duree);
-  //init_led();
-  
-    delrgb(etape);
-  delay(3000);
-   
-  
-    delrgb(etape);
- // delrgb(etape);
-  delay(3000);
-  
 
- 
-    delrgb(etape);
- // delrgb(etape);
-  delay(3000);
-  
-
-  
-    delrgb(etape);
-  //delrgb(etape);
-  delay(3000);
-  
-
-  
-    delrgb(etape);
-  //delrgb(etape);
-  delay(3000);
-  
-    delrgb(etape);
- // delrgb(etape);
-  delay(3000);
-  
-  
-}
 void loop()
 {
   
-  test_ledrgb();
+  // code
 }
