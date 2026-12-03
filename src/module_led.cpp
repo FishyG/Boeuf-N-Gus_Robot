@@ -13,16 +13,17 @@ Inclure les librairies de functions que vous voulez utiliser
 #include <LibRobus.h> // Pour utiliser RobUS
 #include "module_led.h"
 
-int etape=1;
+//int etape=1;
 
-void init_led()
+
+/*void init_led()
 {
   etape=1;
-}
+}*/
 
 void delrgb(int &etape)
 {
-  Serial.print(etape);
+  Serial.println(etape);
   if (etape == 1 || etape == 7)
   {
     digitalWrite(ROUGE, HIGH);
@@ -58,39 +59,9 @@ void delrgb(int &etape)
     digitalWrite(BLEU, HIGH);
   }
 
-  /*if(etape==7)
-    etape=1;*/
-
   etape += 1;
-}
+  if(etape==7)
+    etape=1;
 
-
-
-void test_ledrgb()
-{
   
-  //init_led();
-
-  delrgb(etape);
-  delay(6000);
-
-  delrgb(etape);
-  delay(3000);
-
-  delrgb(etape);
-  delay(3000);
-
-  delrgb(etape);
-  delay(3000);
-
-  delrgb(etape);
-  delay(3000);
-
-  delrgb(etape);
-  delay(3000);
-
-  /*digitalWrite(LED_BUILTIN, HIGH);
-  delay(1000); // Wait for 1000 millisecond(s)
-  digitalWrite(LED_BUILTIN, LOW);
-  delay(1000); // Wait for 1000 millisecond(s)*/
 }

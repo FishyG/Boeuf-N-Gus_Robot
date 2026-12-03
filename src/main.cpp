@@ -1,35 +1,60 @@
-/*
-Projet: main.cpp robo swag
-Equipe: P2
-Auteurs: Jessy, RAJOUTER VOS CNOMS ICI
-Description: Code epreuve du combattant
-Date: Aujourd'hui lmao
-*/
+#include <LibRobus.h>
+#include <arduino.h>
+#include "module_led.h"
+int etape=1;
 
-/* ****************************************************************************
-Inclure les librairies de functions que vous voulez utiliser
-**************************************************************************** */
+//unsigned long duree = millis();
 
-#include <LibRobus.h>  // Pour utiliser RobUS
+void setup()
+{
+  Serial.begin(9600);
 
+  BoardInit(); // Balls XD
 
-void setup() {
-    BoardInit(); // Balls XD
+  pinMode(ROUGE, OUTPUT);
+  pinMode(VERT, OUTPUT);
+  pinMode(BLEU, OUTPUT);
 }
 
-void loop() {
-    int u1 = analogRead(A1);
-    int u2 = analogRead(A2);
-    int u3 = analogRead(A3);
+void test_ledrgb()
+{
+  //Serial.println(duree);
+  //init_led();
+  
+    delrgb(etape);
+  delay(3000);
+   
+  
+    delrgb(etape);
+ // delrgb(etape);
+  delay(3000);
+  
 
-    if (u2 > 400) {
-        MOTOR_SetSpeed(LEFT, 0.2);
-        MOTOR_SetSpeed(RIGHT, 0.2);
-    } else if (u1 > 400) {
-        MOTOR_SetSpeed(LEFT, 0.1);
-        MOTOR_SetSpeed(RIGHT, 0.4);
-    } else if (u3 > 400) {
-        MOTOR_SetSpeed(LEFT, 0.4);
-        MOTOR_SetSpeed(RIGHT, 0.1);
-    }
+ 
+    delrgb(etape);
+ // delrgb(etape);
+  delay(3000);
+  
+
+  
+    delrgb(etape);
+  //delrgb(etape);
+  delay(3000);
+  
+
+  
+    delrgb(etape);
+  //delrgb(etape);
+  delay(3000);
+  
+    delrgb(etape);
+ // delrgb(etape);
+  delay(3000);
+  
+  
+}
+void loop()
+{
+  
+  test_ledrgb();
 }
