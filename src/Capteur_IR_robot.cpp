@@ -23,7 +23,7 @@ static const uint8_t Pin_Capteur = PIN_OUTPUT_CAPTEUR; // Pin du capteur IR
     }
 
     uint16_t Lecture_Capteur_IR(uint8_t pin){
-        millis();
+        delay(10);
         return ROBUS_ReadIR(pin);
     }
 
