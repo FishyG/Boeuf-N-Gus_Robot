@@ -8,6 +8,8 @@
 #include "config.h"
 #include "couleur.h"
 #include "suiveur_ligne.h"
+#include "capteur_IR_robot.h"
+
 // TODO(Christian)   : #include "del_rgb.h"
 
 // L'enum Etat reste ici : aucun autre module n'en a besoin.
@@ -143,7 +145,10 @@ void etats_executer() {
 
         case COMMANDE_PRETE:
             // TODO(Christian) : del_afficher(DEL_PRET);
-            // A DECIDER : attendre le capteur IR "burger ramasse" plutot qu'une duree.
+            CapteurIR_init();  // on reset le capteur pour la prochaine commande
+            while (!CommandePrise) {  // on attend que le client prenne le burger
+                VerifCapteurIR();
+            }
             if (millis() - t_entree >= DUREE_AFFICHAGE_PRET) changer_etat(ATTENTE_COMMANDE);
             break;
 
