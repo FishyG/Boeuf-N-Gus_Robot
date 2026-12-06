@@ -4,8 +4,6 @@
 // =============================================================================
 // Stubs : 1 = fausse version, 0 = vrai materiel
 // =============================================================================
-// Chaque responsable ajoute ICI le drapeau de son module (STUB_INGREDIENTS,
-// STUB_DEL). platformio.ini peut les forcer (d'ou les #ifndef).
 #ifndef STUB_COULEUR
 #define STUB_COULEUR 0 
 #endif
@@ -14,6 +12,9 @@
 #endif
 #ifndef STUB_COMMANDE
 #define STUB_COMMANDE 0  // 1 : la recette de CHEF_DEMO arrive seule, sans manette
+#endif
+#ifndef STUB_SPATULE
+#define STUB_SPATULE 0   // 1 : pas de moteur, attend DUREE_STUB_SPATULE
 #endif
 
 // =============================================================================
@@ -55,6 +56,10 @@
 #define PIN_LIGNE_GAUCHE  A1
 #define PIN_LIGNE_CENTRE  A2
 #define PIN_LIGNE_DROITE  A3
+// Spatule : moteur (pont en H, PWM + sens) et interrupteur de fin de tour.
+#define PIN_SPATULE_PWM   3
+#define PIN_SPATULE_DIR   2
+#define BUMPER_SPATULE    LEFT   // l'interrupteur est branche sur le bumper gauche
 
 // =============================================================================
 // Reglages
@@ -71,6 +76,13 @@
 #define BIP_PRISE_DUREE      300   // ms
 #define BIP_LIVRE_FREQ       1500  // Hz, burger livre au client
 #define BIP_LIVRE_DUREE      1000  // ms
+
+// Spatule
+#define VITESSE_SPATULE      150     // PWM 0 a 255
+#define SENS_SPATULE         HIGH    // LOW : tourne dans l'autre sens
+#define DUREE_SORTIE_CLIC    200UL   // ms sans regarder le clic au depart
+#define DUREE_MAX_SPATULE    5000UL  // ms sans clic : le bras est bloque
+#define DUREE_APRES_SPATULE  1000UL  // ms d'attente apres le tour
 
 // Suiveur de ligne
 #define SEUIL_LIGNE          250     // milieu blanc/noir (coroplast ~25, ruban noir ~470), voir test_suiveur
@@ -105,9 +117,8 @@
 #define CHEF_DEMO            2        // stub de commande : Patrick (2 boulettes, 2 tomates)
 #define DELAI_COMMANDE_DEMO  2000UL   // ms avant que le stub envoie la commande
 
-// TEMPORAIRE : en attendant le bras (module ingredients)
-#ifndef DUREE_PRISE_DEMO
-#define DUREE_PRISE_DEMO     3000UL   // ms sur une bonne station
+#ifndef DUREE_STUB_SPATULE
+#define DUREE_STUB_SPATULE   3000UL   // ms : le stub fait semblant de ramasser
 #endif
 
 #ifndef LOG_ACTIF
