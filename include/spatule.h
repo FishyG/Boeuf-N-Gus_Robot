@@ -1,14 +1,12 @@
 #pragma once
 #include "config.h"
-#include "types.h"
-#include <LibRobus.h>
-#include "recettes.h"
 
-#define SPATULA_PWM 3
-#define SPATULA_DIR 2
+// Spatule : un moteur fait faire un tour au bras. Un interrupteur (branche
+// sur un bumper de RobUS) clique quand le bras revient a sa position de depart.
 
-// Une mesure du capteur, pour le diagnostic (test_couleur).
+// Moteur arrete. Appelee une fois par etats_init().
 void spatule_init();
 
-// Ramasse les ingredients avec la spatule
-void spatule_yoink();
+// Fait un tour de spatule pour ramasser l'ingredient.
+// false si le clic n'arrive pas apres DUREE_MAX_SPATULE.
+bool spatule_ramasser();
