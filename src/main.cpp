@@ -1,26 +1,12 @@
 #include <LibRobus.h>
-#include <Arduino.h>
-#include "del_rgb.h"
-//#include "types.h"
-//int etape;
 
-//unsigned long duree = millis();
+#include "etats.h"
 
-void setup()
-{
-  Serial.begin(9600);
-
-  BoardInit(); // Balls XD
-
-  pinMode(PIN_DEL_ROUGE, OUTPUT);
-  pinMode(PIN_DEL_VERT, OUTPUT);
-  pinMode(PIN_DEL_BLEU, OUTPUT);
-
+void setup() {
+    BoardInit();
+    etats_init();
 }
 
-
-void loop()
-{
-  
-  // code
+void loop() {
+    etats_executer();
 }
