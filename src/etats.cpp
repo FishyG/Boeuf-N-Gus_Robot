@@ -7,6 +7,7 @@
 #include "commande.h"
 #include "config.h"
 #include "couleur.h"
+#include "spatule.h"
 #include "suiveur_ligne.h"
 // TODO(Christian)   : #include "del_rgb.h"
 
@@ -67,7 +68,6 @@ void etats_init() {
     spatule_init();
     // TODO(Christian)   : del_init();
     changer_etat(ATTENTE_COMMANDE);
-    spatule_init();
 }
 
 void etats_executer() {
@@ -137,8 +137,10 @@ void etats_executer() {
 
         case PRISE_INGREDIENT:
             // TODO(Christian) : del_afficher(DEL_PRISE);
-            // TODO(Lyevan)    : if (!ingredients_prendre(prochain_ingredient())) { changer_etat(ERREUR); break; }
-            if (millis() - t_entree < DUREE_PRISE_DEMO) break;  // TEMPORAIRE : pour bien voir
+            if(!spatule_ramasser()){
+                changer_etat(ERREUR);
+                break;
+            }
             nb_pris++;
             changer_etat(DECISION);  // le suivant est peut-etre a la meme station
             break;
