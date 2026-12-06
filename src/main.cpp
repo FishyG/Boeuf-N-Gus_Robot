@@ -1,7 +1,7 @@
 #include <LibRobus.h>
-#include <arduino.h>
+#include <Arduino.h>
 #include "module_led.h"
-int etape=1;
+//int etape;
 
 //unsigned long duree = millis();
 
@@ -11,9 +11,11 @@ void setup()
 
   BoardInit(); // Balls XD
 
-  pinMode(ROUGE, OUTPUT);
-  pinMode(VERT, OUTPUT);
-  pinMode(BLEU, OUTPUT);
+  pinMode(PIN_DEL_ROUGE, OUTPUT);
+  pinMode(PIN_DEL_VERT, OUTPUT);
+  pinMode(PIN_DEL_BLEU, OUTPUT);
+
+  void init_led();
 }
 
 
