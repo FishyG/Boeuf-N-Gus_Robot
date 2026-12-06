@@ -11,7 +11,8 @@ Inclure les librairies de functions que vous voulez utiliser
 **************************************************************************** */
 #include <Arduino.h>  // Pour utiliser Arduino
 #include <LibRobus.h> // Pour utiliser RobUS
-#include "module_led.h"
+#include "del_rgb.h"
+//#include "types.h" 
 
 //int
 
@@ -28,28 +29,28 @@ void del_afficher(EtatDel etape)
 {
   //Serial.println(etape);
   
-  if (etape == DEL_ATTENTE)
+  if (etape == DEL_ATTENTE) //etape 2
   {
     digitalWrite(PIN_DEL_ROUGE, LOW);
     digitalWrite(PIN_DEL_VERT, HIGH);
     digitalWrite(PIN_DEL_BLEU, HIGH);
   }
 
-  if (etape == DEL_EN_ROUTE)
+  if (etape == DEL_EN_ROUTE) //etape 3 et etape 4
   {
     digitalWrite(PIN_DEL_ROUGE, LOW);
     digitalWrite(PIN_DEL_VERT, LOW);
     digitalWrite(PIN_DEL_BLEU, HIGH);
   }
 
-  if (etape == DEL_PRET)
+  if (etape == DEL_PRET) //etape 5
   {
     digitalWrite(PIN_DEL_ROUGE, HIGH);
     digitalWrite(PIN_DEL_VERT, HIGH);
     digitalWrite(PIN_DEL_BLEU, LOW);
   }
 
-  if (etape == DEL_PRISE)
+  if (etape == DEL_PRISE) //etape 6
   {
     digitalWrite(PIN_DEL_ROUGE, HIGH);
     digitalWrite(PIN_DEL_VERT, LOW);
@@ -63,7 +64,4 @@ void del_afficher(EtatDel etape)
     digitalWrite(PIN_DEL_BLEU, LOW);
   }
 
-
-
-  
 }
