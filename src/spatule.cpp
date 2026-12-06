@@ -15,10 +15,6 @@ bool spatule_ramasser() {
 //    la reguine part de la position de depart, ou il est encore enfonce.
 // 2. Le moteur de la reguine tourne jusqu'au clic suivant : la reguine a fait un tour.
 // 3. Securite : sans clic apres DUREE_MAX_SPATULE, on arrete et on retourne false.
-static void moteur(uint8_t vitesse) {
-    analogWrite(PIN_SPATULE_PWM, vitesse);
-}
-
 void spatule_init() {
     pinMode(PIN_SPATULE_PWM, OUTPUT);
     pinMode(PIN_SPATULE_DIR, OUTPUT);
