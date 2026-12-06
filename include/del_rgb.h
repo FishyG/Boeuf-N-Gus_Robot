@@ -6,13 +6,9 @@
 #define  PIN_DEL_VERT   11
 
 
-//int etape;
-//variable globale pour la fonction de la led RGB
- // int etape;
-
-//prototype de la fonction delrgb
+//prototype des fonctions
 void del_afficher(EtatDel etape);
-void init_led();
+void del_init();
 
 
 

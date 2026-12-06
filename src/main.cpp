@@ -1,6 +1,6 @@
 #include <LibRobus.h>
 #include <Arduino.h>
-#include "module_led.h"
+#include "del_rgb.h"
 //#include "types.h"
 //int etape;
 
@@ -16,7 +16,6 @@ void setup()
   pinMode(PIN_DEL_VERT, OUTPUT);
   pinMode(PIN_DEL_BLEU, OUTPUT);
 
-   
 }
 
 

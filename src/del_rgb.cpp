@@ -17,7 +17,7 @@ Inclure les librairies de functions que vous voulez utiliser
 //int
 
 //Cette fonction sera utiliser a l'etape 1 et a l'etape 7 afin d'eteindre (initialiser) la led RGB 
-void init_led()
+void del_init()
 {
   digitalWrite(PIN_DEL_ROUGE, HIGH);
   digitalWrite(PIN_DEL_VERT, HIGH);
