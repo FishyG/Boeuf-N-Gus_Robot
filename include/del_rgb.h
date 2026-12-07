@@ -7,6 +7,3 @@
 void del_afficher(EtatDel etape);
 void del_init();
 
-
-
-//void test_ledrgb();

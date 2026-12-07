@@ -1,11 +1,7 @@
-/*
-Projet: main.cpp robo swag
-Equipe: P2
-Auteurs: Jessy, RAJOUTER VOS CNOMS ICI
-Description: Code epreuve du combattant
-Date: Aujourd'hui lmao
-*/
 
+//Ce module permet d'avoir une couleur spécifique de la led en fonction de l'état du robot.
+
+//Cette led a une anode commune, donc pour allumer une couleur, il faut mettre le pin correspondant à LOW et les autres à HIGH.
 /* ****************************************************************************
 Inclure les librairies de functions que vous voulez utiliser
 **************************************************************************** */
@@ -15,6 +11,16 @@ Inclure les librairies de functions que vous voulez utiliser
 #include "types.h" 
 #include "config.h"
 
+
+#if STUB_DEL_RGB
+
+static EtatDel etat = DEL_ERREUR;  // Valeur par defaut : DEL_ERREUR = violet
+
+  del_init();
+  del_afficher(etat);
+  
+
+#else
 
 //Cette fonction sera utiliser a l'etape 1 et a l'etape 7 afin d'eteindre (initialiser) la led RGB 
 void del_init()
@@ -32,10 +38,11 @@ LOG("DEL_INIT : LED RGB eteinte");
   
 }
 
+
 void del_afficher(EtatDel etape)
 {
-  //Serial.println(etape);
-  
+
+
   if (etape == DEL_ATTENTE) //etape 2
   {
     digitalWrite(PIN_DEL_ROUGE, LOW);
@@ -72,3 +79,6 @@ void del_afficher(EtatDel etape)
   }
 
 }
+
+
+#endif

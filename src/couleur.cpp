@@ -146,18 +146,18 @@ static void log_debug(const MesureCouleur& m, Couleur lue) {
     if (stable == stable_avant && millis() - t < PERIODE_LOG_DEBUG) return;
     t = millis();
     stable_avant = stable;
-    Serial.print("[couleur] RGB ");
-    Serial.print(m.r);
-    Serial.print(" ");
-    Serial.print(m.g);
-    Serial.print(" ");
-    Serial.print(m.b);
-    Serial.print("  r/b ");
-    Serial.print(m.rouge / m.bleu);
-    Serial.print("  lue ");
-    Serial.print(nom_couleur(lue));
-    Serial.print("  stable ");
-    Serial.println(nom_couleur(stable));
+    LOG("[couleur] RGB ");
+    LOG(m.r);
+    LOG(" ");
+    LOG(m.g);
+    LOG(" ");
+    LOG(m.b);
+    LOG ("  r/b ");
+    LOG(m.rouge / m.bleu);
+    LOG("  lue ");
+    LOG(nom_couleur(lue));
+    LOG("  stable ");
+    LOG(nom_couleur(stable));
 }
 #endif
 

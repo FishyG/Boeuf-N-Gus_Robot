@@ -7,21 +7,16 @@
 
 void setup()
 {
-  Serial.begin(9600);
-
-  BoardInit(); // Balls XD
- 
+  BoardInit();
   del_init();
-
-
 }
 
 
 void loop()
 {
 
- /* del_init();
-  delay(3000);*/
+  del_init();
+  delay(3000);
 
   del_afficher(DEL_ATTENTE);
   LOG("DEL_ATTENTE : ROUGE : Le robot est en attente de la commande");
@@ -35,6 +30,10 @@ void loop()
   LOG("DEL_PRET : BLEU :ASSEMBLAGE : Le robot est en train d'assembler la commande");
   delay(3000);
 
+  del_afficher(DEL_EN_ROUTE);
+  LOG("DEL_EN_ROUTE : JAUNE : Le robot est en route");
+  delay(3000);
+
   del_afficher(DEL_PRISE);
   LOG("DEL_PRISE : VERTE : Le robot a pris un ingredient");
   delay(3000);
@@ -44,6 +43,4 @@ void loop()
   delay(3000);
 
   del_init();
-
-  //test_ledrgb();
 }

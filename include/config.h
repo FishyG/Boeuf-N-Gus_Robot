@@ -21,6 +21,10 @@
 #ifndef STUB_BOUTON
 #define STUB_BOUTON 0
 #endif
+#ifndef STUB_DEL_RGB
+#define STUB_DEL_RGB 0
+#endif
+
 
 // =============================================================================
 // Parcours (A CONFIRMER avec le vrai parcours)
