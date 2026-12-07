@@ -156,7 +156,7 @@ void etats_executer() {
             break;
 
         case PRISE_INGREDIENT:
-            del_afficher(DEL_PRET);
+            del_afficher(DEL_PRISE);
             // TODO(Lyevan)    : if (!ingredients_prendre(prochain_ingredient())) { changer_etat(ERREUR); break; }
             if (millis() - t_entree < DUREE_PRISE_DEMO) break;  // TEMPORAIRE : pour bien voir
             nb_pris++;
@@ -164,7 +164,7 @@ void etats_executer() {
             break;
 
         case COMMANDE_PRETE:
-            del_afficher(DEL_PRISE);
+            del_afficher(DEL_PRET);
             // A DECIDER : attendre le capteur IR "burger ramasse" plutot qu'une duree.
             if (millis() - t_entree >= DUREE_AFFICHAGE_PRET) changer_etat(ATTENTE_COMMANDE);
             break;
