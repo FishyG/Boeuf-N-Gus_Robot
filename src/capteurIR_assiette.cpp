@@ -78,3 +78,17 @@
         }
         return false;
     }
+
+    bool fausse_assiette(){
+        if (delai < 7000 && delai > 4000 ){
+            delai = delai + 1;
+            return true;
+        } else if (delai < 4000){
+            delai = delai + 1;
+            return false;
+        }
+    }
+
+    void faux_reset_assiette(){
+        delai = 0;
+    }

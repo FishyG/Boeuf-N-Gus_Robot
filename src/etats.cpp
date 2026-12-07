@@ -168,6 +168,12 @@ void etats_executer() {
         case COMMANDE_PRETE:
             del_afficher(DEL_PRET);
 
+            #if STUB_ASSIETTE
+                if(fausse_assiette()){
+                    changer_etat(ATTENTE_COMMANDE);
+                    faux_reset_assiette();
+                }
+            #endif
             if(verif_ASSiette()) { // si le burger a ete pris par le client
                 changer_etat(ATTENTE_COMMANDE);
                 reset_assiette();

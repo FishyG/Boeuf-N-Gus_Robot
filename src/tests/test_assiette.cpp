@@ -23,7 +23,7 @@ void loop(){
     LOG("Capteur : ");
     LOG(valeur);
 
-    while(ROBUS_IsBumper(REAR)) { // si le burger a ete pris par le robot
+    while(ROBUS_IsBumper(REAR)) {
       reset_assiette();
       LOG("Reset de l'assiette poUr prochain test !");
       LOG("Temps : ");

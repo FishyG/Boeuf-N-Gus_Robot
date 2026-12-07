@@ -15,3 +15,5 @@ extern int valeur; // valeur du capteur IR // pour les tests seulement
 void ASSiette_init();
 bool verif_ASSiette(); // verifie le capteur pour le burger
 void reset_assiette(); // reinitialise le capteur IR du robot
+bool fausse_assette(); // fausse fonction pour simuler le fonctionnement du capteur
+void faux_reset_assiette();
