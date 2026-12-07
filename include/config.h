@@ -16,11 +16,6 @@
 #ifndef STUB_SPATULE
 #define STUB_SPATULE 0   // 1 : pas de moteur, attend DUREE_STUB_SPATULE
 #endif
-
-#ifndef STUB_SPATULE
-#define STUB_SPATULE 0   // 1 : pas de moteur, attend DUREE_STUB_SPATULE
-#endif
-
 #ifndef STUB_ECRAN
 #define STUB_ECRAN 0
 #endif
@@ -106,11 +101,13 @@
 #define BIP_LIVRE_DUREE      1000  // ms
 
 // Spatule
-#define VITESSE_SPATULE      200     // PWM 0 a 255
+#define VITESSE_SPATULE      180     // PWM 0 a 255
 #define SENS_SPATULE         HIGH    // LOW : tourne dans l'autre sens
 #define CLICS_PAR_TOUR       3       // la roue a 3 pattes : 3 clics = un tour complet
 #define DUREE_RELACHE_CLIC   50UL    // ms relache avant un clic : plus court = rebond
 #define DUREE_MAX_SPATULE    10000UL // ms pour un tour : au-dela, le bras est bloque
+#define DUREE_MAX_RECHERCHE_SPATULE 20000UL // ms au demarrage pour trouver la position de depart
+#define MARGE_GRAND_ECART    200UL   // ms : le grand ecart entre clics depasse les autres d'au moins ca
 #define DUREE_APRES_SPATULE  1000UL  // ms d'attente apres le tour
 
 // Suiveur de ligne
