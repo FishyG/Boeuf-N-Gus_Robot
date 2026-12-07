@@ -27,7 +27,7 @@ void loop()
   delay(3000);
 
   del_afficher(DEL_PRET);
-  LOG("DEL_PRET : BLEU :ASSEMBLAGE : Le robot est en train d'assembler la commande");
+  LOG("DEL_PRET : BLEU : La commande est prete");
   delay(3000);
 
   del_afficher(DEL_EN_ROUTE);
