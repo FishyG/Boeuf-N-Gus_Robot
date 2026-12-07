@@ -4,12 +4,14 @@
 #include <LibRobus.h>
 
 #include "arret_robot.h"
+#include "bouton.h"
 #include "commande.h"
 #include "config.h"
 #include "couleur.h"
+#include "ecran.h"
 #include "spatule.h"
 #include "suiveur_ligne.h"
-// TODO(Christian)   : #include "del_rgb.h"
+#include "del_rgb.h"
 
 // L'enum Etat reste ici : aucun autre module n'en a besoin.
 enum Etat : uint8_t {
@@ -29,6 +31,7 @@ static unsigned long t_entree = 0;
 static Sens sens = SENS_AVANT;
 static Commande commande = {};
 static uint8_t nb_pris = 0;
+static bool en_pause = false;
 
 
 static void changer_etat(Etat nouvel) {
@@ -65,15 +68,34 @@ void etats_init() {
     arret_init();
     suiveur_init();
     commande_init();
+    ecran_init();
+    bouton_init();
+    del_init();
     spatule_init();
-    // TODO(Christian)   : del_init();
     changer_etat(ATTENTE_COMMANDE);
 }
 
+static bool gerer_pause() {
+    if (bouton_appuye()) {
+        en_pause = !en_pause;
+        LOG(en_pause ? "PAUSE" : "REPRISE");
+        if (en_pause) {
+            suiveur_arreter();
+            ecran_dormir();
+        } else {
+            t_entree = millis();
+        }
+    }
+    return en_pause;
+}
+
 void etats_executer() {
+    if (gerer_pause()) return;
+    ecran_animer();
+
     switch (etat) {
         case ATTENTE_COMMANDE:
-            // TODO(Christian) : del_afficher(DEL_ATTENTE);
+            del_afficher(DEL_ATTENTE);
             if (commande_recue(commande)) {
                 nb_pris = 0;
                 changer_etat(DECISION);
@@ -111,7 +133,7 @@ void etats_executer() {
         }
 
         case DEPLACEMENT: {
-            // TODO(Christian)   : del_afficher(DEL_EN_ROUTE);
+            del_afficher(DEL_EN_ROUTE);
             suiveur_suivre(sens, sens == SENS_AVANT ? VITESSE_BASE : VITESSE_RECUL);
             if (suiveur_ligne_perdue()) {
                 LOG("Ligne perdue");
@@ -136,24 +158,25 @@ void etats_executer() {
             break;
 
         case PRISE_INGREDIENT:
-            // TODO(Christian) : del_afficher(DEL_PRISE);
+            del_afficher(DEL_PRISE);
             if(!spatule_ramasser()){
                 changer_etat(ERREUR);
                 break;
             }
+
             nb_pris++;
             changer_etat(DECISION);  // le suivant est peut-etre a la meme station
             break;
 
         case COMMANDE_PRETE:
-            // TODO(Christian) : del_afficher(DEL_PRET);
+            del_afficher(DEL_PRET);
             // A DECIDER : attendre le capteur IR "burger ramasse" plutot qu'une duree.
             if (millis() - t_entree >= DUREE_AFFICHAGE_PRET) changer_etat(ATTENTE_COMMANDE);
             break;
 
         case ERREUR:
             suiveur_arreter();
-            // TODO(Christian)   : del_afficher(DEL_ERREUR);
+            del_afficher(DEL_ERREUR);
             // A DECIDER : comment sortir d'une erreur.
             break;
     }
