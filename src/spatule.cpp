@@ -11,6 +11,21 @@ bool spatule_ramasser() {
 }
 
 #else
+
+void spatule_brake(){
+    analogWrite(PIN_SPATULE_PWM, 0);
+    delay(100);
+}
+
+void spatule_tasse_toi_du_bumper(){
+    while (ROBUS_IsBumper(BUMPER_SPATULE))
+    {
+        analogWrite(PIN_SPATULE_PWM, VITESSE_SPATULE);
+    }
+    analogWrite(PIN_SPATULE_PWM, 0);
+    delay(50);
+};
+
 // 1. Le moteur de la reguine demarre.
 // 2. On compte les clics : une patte enfonce l'interrupteur. Un clic compte
 //    seulement si l'interrupteur etait relache depuis DUREE_RELACHE_CLIC : un
@@ -20,10 +35,71 @@ bool spatule_ramasser() {
 //    Apres CLICS_PAR_TOUR clics, la reguine a fait un tour complet.
 // 3. Securite : tour pas fini apres DUREE_MAX_SPATULE, on arrete et on retourne false.
 void spatule_init() {
-    pinMode(PIN_SPATULE_PWM, OUTPUT);
-    pinMode(PIN_SPATULE_DIR, OUTPUT);
-    digitalWrite(PIN_SPATULE_DIR, SENS_SPATULE);
+    bool found_it = false;
+    uint32_t start_time = 0;
+    uint32_t time_between_click_prev = UINT32_MAX - 200;
+    uint32_t time_between_click_now = 0;
+    
+    pinMode(PIN_SPATULE_PWM, OUTPUT); // Set le moteur en mode sortie
+    pinMode(PIN_SPATULE_DIR, OUTPUT); // Set le moteur en mode sortie
+
+    digitalWrite(PIN_SPATULE_DIR, SENS_SPATULE); // Going forward
+
+    // Se tasse de la bump si la switch est cliquer
+    spatule_tasse_toi_du_bumper();
+
+    while (!found_it) {
+        //Run les moteurs until bumper
+        start_time = millis();
+        analogWrite(PIN_SPATULE_PWM, VITESSE_SPATULE);
+
+        // Run jusqua ce que tu hit the bumper
+        while (!ROBUS_IsBumper(BUMPER_SPATULE))
+        {
+            /* do straight fuckall*/
+            _NOP();
+        }
+        
+        time_between_click_now = millis() - start_time;
+        spatule_brake();
+        LOG_VAL("millis", millis());
+        LOG_VAL("start_time", start_time);
+        LOG_VAL("time_between_click_now", time_between_click_now);
+        LOG_VAL("time_between_click_prev", time_between_click_prev);
+
+        if (time_between_click_now > time_between_click_prev + 200)
+        {
+            LOG("Found the biggest");
+            found_it = true;
+        }
+        //delay(2000);
+        time_between_click_prev = time_between_click_now;
+        LOG("Tassage du bumpage");
+        //delay(1000);
+        spatule_tasse_toi_du_bumper();
+        //delay(1000);
+    }
+
+    LOG("Doing the fuckass reset");
+    //delay(2000);
+
+
+    // Reset la spatule au top
+    for (int i = 0; i < 3; i++)
+    {
+        analogWrite(PIN_SPATULE_PWM, VITESSE_SPATULE);
+        while (!ROBUS_IsBumper(BUMPER_SPATULE))
+        {
+            /* do straight fuckall*/
+            _NOP();
+        }
+        spatule_tasse_toi_du_bumper();
+        LOG_VAL("Fruitloops", i);
+        //delay(1000);
+    }
+    spatule_brake();
 }
+
 
 bool spatule_ramasser() {
     unsigned long t_debut = millis();

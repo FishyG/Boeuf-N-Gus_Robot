@@ -35,11 +35,8 @@ void setup() {
 }
 
 void loop() {
-    static bool avant_appuye = false;
-    bool appuye = ROBUS_IsBumper(FRONT);
-
-    if (appuye && !avant_appuye) {  // on vient d'appuyer
+    if (ROBUS_IsBumper(FRONT)) {  // on vient d'appuyer
         faire_un_tour();
+        delay(200);
     }
-    avant_appuye = appuye;
 }
