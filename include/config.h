@@ -78,7 +78,7 @@
 #define BIP_LIVRE_DUREE      1000  // ms
 
 // Spatule
-#define VITESSE_SPATULE      150     // PWM 0 a 255
+#define VITESSE_SPATULE      200     // PWM 0 a 255
 #define SENS_SPATULE         HIGH    // LOW : tourne dans l'autre sens
 #define CLICS_PAR_TOUR       3       // la roue a 3 pattes : 3 clics = un tour complet
 #define DUREE_RELACHE_CLIC   50UL    // ms relache avant un clic : plus court = rebond
