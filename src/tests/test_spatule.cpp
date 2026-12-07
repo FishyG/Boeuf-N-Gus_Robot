@@ -1,9 +1,9 @@
 // test_spatule.cpp - Test de la spatule seule
+//   Au demarrage : le bras cherche sa position de depart.
 //   bumper AVANT : un tour de spatule
-//
-// Affiche si le clic est arrive et la duree du tour. Si le bras tourne dans
-// le mauvais sens, changer SENS_SPATULE ; trop vite ou trop lent,
-// VITESSE_SPATULE (config.h).
+// Affiche la duree de chaque tour. Mauvais sens : SENS_SPATULE ; trop vite ou
+// trop lent : VITESSE_SPATULE ; position de depart pas trouvee : regarder les
+// temps entre clics affiches au demarrage et ajuster MARGE_GRAND_ECART (config.h).
 
 #include <LibRobus.h>
 
@@ -30,13 +30,16 @@ static void faire_un_tour() {
 
 void setup() {
     BoardInit();
-    spatule_init();
+    if (!spatule_init()) LOG("ECHEC : position de depart pas trouvee");
     LOG("test_spatule : bumper AVANT pour un tour");
 }
 
 void loop() {
-    if (ROBUS_IsBumper(FRONT)) {  // on vient d'appuyer
+    static bool avant_appuye = false;
+    bool appuye = ROBUS_IsBumper(FRONT);
+
+    if (appuye && !avant_appuye) {  // on vient d'appuyer
         faire_un_tour();
-        delay(200);
     }
+    avant_appuye = appuye;
 }
