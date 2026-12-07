@@ -1,28 +1,21 @@
-
-//Ce module permet d'avoir une couleur spécifique de la led en fonction de l'état du robot.
-
-//Cette led a une anode commune, donc pour allumer une couleur, il faut mettre le pin correspondant à LOW et les autres à HIGH.
-/* ****************************************************************************
-Inclure les librairies de functions que vous voulez utiliser
-**************************************************************************** */
-#include <Arduino.h>  // Pour utiliser Arduino
-#include <LibRobus.h> // Pour utiliser RobUS
 #include "del_rgb.h"
-#include "types.h" 
+#include <LibRobus.h>
 #include "config.h"
 
+#if STUB_DEL
+// Fausse version : affiche l'etat seulement quand il change.
+void del_init() {}
 
-#if STUB_DEL_RGB
-
-static EtatDel etat = DEL_ERREUR;  // Valeur par defaut : DEL_ERREUR = violet
-
-  del_init();
-  del_afficher(etat);
-  
+void del_afficher(EtatDel etape) {
+    static int8_t derniere = -1;
+    if (etape == derniere) return;
+    derniere = etape;
+    LOG(String("[stub] DEL : ") + etape);
+}
 
 #else
 
-//Cette fonction sera utiliser a l'etape 1 et a l'etape 7 afin d'eteindre (initialiser) la led RGB 
+// Eteint la DEL.
 void del_init()
 {
 
@@ -43,28 +36,28 @@ void del_afficher(EtatDel etape)
 {
 
 
-  if (etape == DEL_ATTENTE) //etape 2
+  if (etape == DEL_ATTENTE)
   {
     digitalWrite(PIN_DEL_ROUGE, LOW);
     digitalWrite(PIN_DEL_VERT, HIGH);
     digitalWrite(PIN_DEL_BLEU, HIGH);
   }
 
-  if (etape == DEL_EN_ROUTE) //etape 3 et etape 4
+  if (etape == DEL_EN_ROUTE)
   {
     digitalWrite(PIN_DEL_ROUGE, LOW);
     digitalWrite(PIN_DEL_VERT, LOW);
     digitalWrite(PIN_DEL_BLEU, HIGH);
   }
 
-  if (etape == DEL_PRET) //etape 5
+  if (etape == DEL_PRET)
   {
     digitalWrite(PIN_DEL_ROUGE, HIGH);
     digitalWrite(PIN_DEL_VERT, HIGH);
     digitalWrite(PIN_DEL_BLEU, LOW);
   }
 
-  if (etape == DEL_PRISE) //etape 6
+  if (etape == DEL_PRISE)
   {
     digitalWrite(PIN_DEL_ROUGE, HIGH);
     digitalWrite(PIN_DEL_VERT, LOW);
