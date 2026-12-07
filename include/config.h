@@ -21,8 +21,8 @@
 #ifndef STUB_BOUTON
 #define STUB_BOUTON 0
 #endif
-#ifndef STUB_DEL_RGB
-#define STUB_DEL_RGB 0
+#ifndef STUB_DEL
+#define STUB_DEL 0
 #endif
 
 
