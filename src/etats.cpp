@@ -10,7 +10,7 @@
 #include "couleur.h"
 #include "ecran.h"
 #include "suiveur_ligne.h"
-// TODO(Christian)   : #include "del_rgb.h"
+#include "del_rgb.h"
 
 // L'enum Etat reste ici : aucun autre module n'en a besoin.
 enum Etat : uint8_t {
@@ -69,7 +69,7 @@ void etats_init() {
     commande_init();
     ecran_init();
     bouton_init();
-    // TODO(Christian)   : del_init();
+    del_init();
     changer_etat(ATTENTE_COMMANDE);
 }
 
@@ -93,7 +93,7 @@ void etats_executer() {
 
     switch (etat) {
         case ATTENTE_COMMANDE:
-            // TODO(Christian) : del_afficher(DEL_ATTENTE);
+            del_afficher(DEL_ATTENTE);
             if (commande_recue(commande)) {
                 nb_pris = 0;
                 changer_etat(DECISION);
@@ -131,7 +131,7 @@ void etats_executer() {
         }
 
         case DEPLACEMENT: {
-            // TODO(Christian)   : del_afficher(DEL_EN_ROUTE);
+            del_afficher(DEL_EN_ROUTE);
             suiveur_suivre(sens, sens == SENS_AVANT ? VITESSE_BASE : VITESSE_RECUL);
             if (suiveur_ligne_perdue()) {
                 LOG("Ligne perdue");
@@ -156,7 +156,7 @@ void etats_executer() {
             break;
 
         case PRISE_INGREDIENT:
-            // TODO(Christian) : del_afficher(DEL_PRISE);
+            del_afficher(DEL_PRET);
             // TODO(Lyevan)    : if (!ingredients_prendre(prochain_ingredient())) { changer_etat(ERREUR); break; }
             if (millis() - t_entree < DUREE_PRISE_DEMO) break;  // TEMPORAIRE : pour bien voir
             nb_pris++;
@@ -164,14 +164,14 @@ void etats_executer() {
             break;
 
         case COMMANDE_PRETE:
-            // TODO(Christian) : del_afficher(DEL_PRET);
+            del_afficher(DEL_PRISE);
             // A DECIDER : attendre le capteur IR "burger ramasse" plutot qu'une duree.
             if (millis() - t_entree >= DUREE_AFFICHAGE_PRET) changer_etat(ATTENTE_COMMANDE);
             break;
 
         case ERREUR:
             suiveur_arreter();
-            // TODO(Christian)   : del_afficher(DEL_ERREUR);
+            del_afficher(DEL_ERREUR);
             // A DECIDER : comment sortir d'une erreur.
             break;
     }

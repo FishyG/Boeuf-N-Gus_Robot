@@ -21,6 +21,10 @@
 #ifndef STUB_BOUTON
 #define STUB_BOUTON 0
 #endif
+#ifndef STUB_DEL_RGB
+#define STUB_DEL_RGB 0
+#endif
+
 
 // =============================================================================
 // Parcours (A CONFIRMER avec le vrai parcours)
@@ -114,6 +118,14 @@
 #define RAPPORT_MIN     1.10f  // ROUGE si rouge/bleu >= 1.10, BLEU si bleu/rouge >= 1.10
 #define LUMINOSITE_MIN  0.10f  // plus sombre que 10 % du plancher : ligne noire ou rien
 #define LECTURES_ANTIREBOND   3     // lectures identiques de suite avant de changer de couleur
+
+// =============================================================================
+// DEL RGB
+//=============================================================================
+#define  PIN_DEL_ROUGE  13
+#define  PIN_DEL_BLEU   33
+#define  PIN_DEL_VERT   11
+
 
 // =============================================================================
 // Reglages des stubs
