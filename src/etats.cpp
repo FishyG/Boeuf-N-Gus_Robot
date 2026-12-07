@@ -71,8 +71,11 @@ void etats_init() {
     ecran_init();
     bouton_init();
     del_init();
-    spatule_init();
-    changer_etat(ATTENTE_COMMANDE);
+    if (spatule_init()) {
+        changer_etat(ATTENTE_COMMANDE);
+    } else {
+        changer_etat(ERREUR);
+    }
 }
 
 static bool gerer_pause() {
