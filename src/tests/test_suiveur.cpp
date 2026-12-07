@@ -62,8 +62,8 @@ static void afficher_capteurs() {
     static unsigned long t = 0;
     if (millis() - t < 250) return;
     t = millis();
-    int blanc = max(max(mini[0], mini[1]), mini[2]);
-    int noir = min(min(maxi[0], maxi[1]), maxi[2]);
+    int blanc = min(min(mini[0], mini[1]), mini[2]);
+    int noir = max(max(maxi[0], maxi[1]), maxi[2]);
     for (uint8_t i = 0; i < 3; i++) {
         Serial.print(i == 0 ? "G " : i == 1 ? "  C " : "  D ");
         Serial.print(val[i]);

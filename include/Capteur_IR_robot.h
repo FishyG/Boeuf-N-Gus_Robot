@@ -16,5 +16,5 @@ extern bool CommandePrise; // vrai si le robot a un burger
 
 // (Définir) Les Fonctions
 
-void CapteurIR_init();
+void assiette_init();
 void VerifCapteurIR(); // verifie le capteur pour le burger

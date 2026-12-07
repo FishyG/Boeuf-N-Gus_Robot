@@ -15,6 +15,16 @@
 #ifndef STUB_COMMANDE
 #define STUB_COMMANDE 0  // 1 : la recette de CHEF_DEMO arrive seule, sans manette
 #endif
+#ifndef STUB_ECRAN
+#define STUB_ECRAN 0
+#endif
+#ifndef STUB_BOUTON
+#define STUB_BOUTON 0
+#endif
+#ifndef STUB_DEL
+#define STUB_DEL 0
+#endif
+
 
 // =============================================================================
 // Parcours (A CONFIRMER avec le vrai parcours)
@@ -55,6 +65,18 @@
 #define PIN_LIGNE_GAUCHE  A1
 #define PIN_LIGNE_CENTRE  A2
 #define PIN_LIGNE_DROITE  A3
+#define PIN_BOUTON        A0
+#define BOUTON_ACTIF      HIGH
+// Ecran LCD 16x4, mode 4 bits.
+// Pas 50 a 53 : bus SPI des encodeurs de LibRobUS (ENCODER_Read).
+#define PIN_LCD_RS        48
+#define PIN_LCD_EN        49
+#define PIN_LCD_D4        40
+#define PIN_LCD_D5        42
+#define PIN_LCD_D6        44
+#define PIN_LCD_D7        46
+#define LCD_COLONNES      16
+#define LCD_LIGNES        4
 
 // =============================================================================
 // Reglages
@@ -65,6 +87,7 @@
 #define DUREE_ARRET         500UL   // ms d'arret a chaque station
 #endif
 #define DUREE_AFFICHAGE_PRET 3000UL
+#define DUREE_ANTI_REBOND    30UL
 
 // Bips (TEMPORAIRE : en attendant les DEL de Christian)
 #define BIP_PRISE_FREQ       1000  // Hz, bonne station
@@ -95,6 +118,14 @@
 #define RAPPORT_MIN     1.10f  // ROUGE si rouge/bleu >= 1.10, BLEU si bleu/rouge >= 1.10
 #define LUMINOSITE_MIN  0.10f  // plus sombre que 10 % du plancher : ligne noire ou rien
 #define LECTURES_ANTIREBOND   3     // lectures identiques de suite avant de changer de couleur
+
+// =============================================================================
+// DEL RGB
+//=============================================================================
+#define  PIN_DEL_ROUGE  13
+#define  PIN_DEL_BLEU   33
+#define  PIN_DEL_VERT   11
+
 
 // =============================================================================
 // Reglages des stubs
