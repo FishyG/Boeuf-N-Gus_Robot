@@ -80,12 +80,13 @@
 // Spatule
 #define VITESSE_SPATULE      150     // PWM 0 a 255
 #define SENS_SPATULE         HIGH    // LOW : tourne dans l'autre sens
-#define DUREE_SORTIE_CLIC    200UL   // ms sans regarder le clic au depart
-#define DUREE_MAX_SPATULE    5000UL  // ms sans clic : le bras est bloque
+#define CLICS_PAR_TOUR       3       // la roue a 3 pattes : 3 clics = un tour complet
+#define DUREE_RELACHE_CLIC   50UL    // ms relache avant un clic : plus court = rebond
+#define DUREE_MAX_SPATULE    10000UL // ms pour un tour : au-dela, le bras est bloque
 #define DUREE_APRES_SPATULE  1000UL  // ms d'attente apres le tour
 
 // Suiveur de ligne
-#define SEUIL_LIGNE          250     // milieu blanc/noir (coroplast ~25, ruban noir ~470), voir test_suiveur
+#define SEUIL_LIGNE          700     // milieu blanc/noir (coroplast ~25, ruban noir ~470), voir test_suiveur
 #define GAIN_SUIVEUR         1.0f    // force de la correction (plus haut = tourne plus fort)
 #define DUREE_LIGNE_PERDUE   2000UL  // ms sans voir la ligne : ERREUR
 #define DELAI_RECHERCHE_LIGNE 500UL  // ms tout droit avant de chercher (ruban sur la ligne)
