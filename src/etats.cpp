@@ -11,6 +11,7 @@
 #include "ecran.h"
 #include "suiveur_ligne.h"
 #include "del_rgb.h"
+#include "capteurIR_assiette.h"
 
 // L'enum Etat reste ici : aucun autre module n'en a besoin.
 enum Etat : uint8_t {
@@ -70,6 +71,7 @@ void etats_init() {
     ecran_init();
     bouton_init();
     del_init();
+    ASSiette_init();
     changer_etat(ATTENTE_COMMANDE);
 }
 
@@ -164,8 +166,13 @@ void etats_executer() {
             break;
 
         case COMMANDE_PRETE:
-            // TODO(Christian) : del_afficher(DEL_PRET);
-            // A DECIDER : attendre le capteur IR "burger ramasse" plutot qu'une duree.
+            del_afficher(DEL_PRET);
+
+            if(verif_ASSiette()) { // si le burger a ete pris par le client
+                changer_etat(ATTENTE_COMMANDE);
+                reset_assiette();
+            } 
+
             if (millis() - t_entree >= DUREE_AFFICHAGE_PRET) changer_etat(ATTENTE_COMMANDE);
             break;
 
