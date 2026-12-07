@@ -12,16 +12,23 @@ Inclure les librairies de functions que vous voulez utiliser
 #include <Arduino.h>  // Pour utiliser Arduino
 #include <LibRobus.h> // Pour utiliser RobUS
 #include "del_rgb.h"
-//#include "types.h" 
+#include "types.h" 
+#include "config.h"
 
-//int
 
 //Cette fonction sera utiliser a l'etape 1 et a l'etape 7 afin d'eteindre (initialiser) la led RGB 
 void del_init()
 {
-  digitalWrite(PIN_DEL_ROUGE, HIGH);
-  digitalWrite(PIN_DEL_VERT, HIGH);
-  digitalWrite(PIN_DEL_BLEU, HIGH);
+
+pinMode(PIN_DEL_ROUGE, OUTPUT);
+pinMode(PIN_DEL_VERT, OUTPUT);
+pinMode(PIN_DEL_BLEU, OUTPUT);
+
+
+digitalWrite(PIN_DEL_ROUGE, HIGH);
+digitalWrite(PIN_DEL_VERT, HIGH);
+digitalWrite(PIN_DEL_BLEU, HIGH);
+LOG("DEL_INIT : LED RGB eteinte");
   
 }
 

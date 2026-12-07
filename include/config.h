@@ -116,6 +116,14 @@
 #define LECTURES_ANTIREBOND   3     // lectures identiques de suite avant de changer de couleur
 
 // =============================================================================
+// DEL RGB
+//=============================================================================
+#define  PIN_DEL_ROUGE  13
+#define  PIN_DEL_BLEU   33
+#define  PIN_DEL_VERT   11
+
+
+// =============================================================================
 // Reglages des stubs
 // =============================================================================
 #define STUB_DUREE_SEGMENT   1500UL

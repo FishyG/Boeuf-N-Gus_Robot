@@ -10,7 +10,7 @@
 #include "couleur.h"
 #include "ecran.h"
 #include "suiveur_ligne.h"
-// TODO(Christian)   : #include "del_rgb.h"
+#include "del_rgb.h"
 
 // L'enum Etat reste ici : aucun autre module n'en a besoin.
 enum Etat : uint8_t {

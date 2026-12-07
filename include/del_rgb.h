@@ -1,9 +1,6 @@
-#pragma once 
+#pragma once
+#include "types.h" 
 
-//configuration de la led RGB
-#define  PIN_DEL_ROUGE  13
-#define  PIN_DEL_BLEU   33
-#define  PIN_DEL_VERT   11
 
 
 //prototype des fonctions

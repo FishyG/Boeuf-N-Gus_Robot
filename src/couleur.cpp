@@ -32,7 +32,7 @@ static Couleur couleur_en(long position) {
 
 void couleur_init() {
     x = centre_station(POSITION_DEPART);
-    sens_stub = SENS_AVANT;
+    sens_stub = SENS_AVANT; 
     t_dernier = millis();
 }
 
