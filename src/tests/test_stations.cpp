@@ -1,10 +1,10 @@
 // test_stations.cpp - Test de l'arret a chaque station, sans moteurs
 // Vrai capteur de couleur + arret_robot. Le robot ne bouge pas : passer
 // soi-meme des feuilles ROUGE et BLEUE sous le capteur, avec du blanc ou la
-// ligne entre deux, comme sur le parcours.
+// ligne entre deux, comme sur le parcours. JAUNE : retour au depart (-1).
 //   bumper AVANT   : le robot "avance"  (position +1 a chaque station)
 //   bumper ARRIERE : le robot "recule"  (position -1 a chaque station)
-//   bumper GAUCHE  : remise a zero (position -1, avant la 1re station)
+//   bumper GAUCHE  : remise a zero (position -1, sur le jaune)
 
 #include <LibRobus.h>
 #include "arret_robot.h"
@@ -34,7 +34,7 @@ void setup() {
     BoardInit();
     couleur_init();
     arret_init();
-    LOG("test_stations : passer ROUGE / BLEU sous le capteur");
+    LOG("test_stations : passer ROUGE / BLEU / JAUNE sous le capteur");
 }
 
 void loop() {
