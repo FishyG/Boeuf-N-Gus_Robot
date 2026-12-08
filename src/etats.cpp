@@ -9,6 +9,7 @@
 #include "config.h"
 #include "couleur.h"
 #include "ecran.h"
+#include "spatule.h"
 #include "suiveur_ligne.h"
 #include "del_rgb.h"
 
@@ -70,7 +71,11 @@ void etats_init() {
     ecran_init();
     bouton_init();
     del_init();
-    changer_etat(ATTENTE_COMMANDE);
+    if (spatule_init()) {
+        changer_etat(ATTENTE_COMMANDE);
+    } else {
+        changer_etat(ERREUR);
+    }
 }
 
 static bool gerer_pause() {
@@ -157,8 +162,11 @@ void etats_executer() {
 
         case PRISE_INGREDIENT:
             del_afficher(DEL_PRISE);
-            // TODO(Lyevan)    : if (!ingredients_prendre(prochain_ingredient())) { changer_etat(ERREUR); break; }
-            if (millis() - t_entree < DUREE_PRISE_DEMO) break;  // TEMPORAIRE : pour bien voir
+            if(!spatule_ramasser()){
+                changer_etat(ERREUR);
+                break;
+            }
+
             nb_pris++;
             changer_etat(DECISION);  // le suivant est peut-etre a la meme station
             break;

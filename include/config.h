@@ -4,8 +4,6 @@
 // =============================================================================
 // Stubs : 1 = fausse version, 0 = vrai materiel
 // =============================================================================
-// Chaque responsable ajoute ICI le drapeau de son module (STUB_INGREDIENTS,
-// STUB_DEL). platformio.ini peut les forcer (d'ou les #ifndef).
 #ifndef STUB_COULEUR
 #define STUB_COULEUR 0 
 #endif
@@ -14,6 +12,9 @@
 #endif
 #ifndef STUB_COMMANDE
 #define STUB_COMMANDE 0  // 1 : la recette de CHEF_DEMO arrive seule, sans manette
+#endif
+#ifndef STUB_SPATULE
+#define STUB_SPATULE 0   // 1 : pas de moteur, attend DUREE_STUB_SPATULE
 #endif
 #ifndef STUB_ECRAN
 #define STUB_ECRAN 0
@@ -77,6 +78,10 @@
 #define PIN_LCD_D7        46
 #define LCD_COLONNES      16
 #define LCD_LIGNES        4
+// Spatule : moteur (pont en H, PWM + sens) et interrupteur de fin de tour.
+#define PIN_SPATULE_PWM   3
+#define PIN_SPATULE_DIR   2
+#define BUMPER_SPATULE    LEFT   // l'interrupteur est branche sur le bumper gauche
 
 // =============================================================================
 // Reglages
@@ -95,8 +100,18 @@
 #define BIP_LIVRE_FREQ       1500  // Hz, burger livre au client
 #define BIP_LIVRE_DUREE      1000  // ms
 
+// Spatule
+#define VITESSE_SPATULE      180     // PWM 0 a 255
+#define SENS_SPATULE         HIGH    // LOW : tourne dans l'autre sens
+#define CLICS_PAR_TOUR       3       // la roue a 3 pattes : 3 clics = un tour complet
+#define DUREE_RELACHE_CLIC   50UL    // ms relache avant un clic : plus court = rebond
+#define DUREE_MAX_SPATULE    10000UL // ms pour un tour : au-dela, le bras est bloque
+#define DUREE_MAX_RECHERCHE_SPATULE 20000UL // ms au demarrage pour trouver la position de depart
+#define MARGE_GRAND_ECART    200UL   // ms : le grand ecart entre clics depasse les autres d'au moins ca
+#define DUREE_APRES_SPATULE  1000UL  // ms d'attente apres le tour
+
 // Suiveur de ligne
-#define SEUIL_LIGNE          250     // milieu blanc/noir (coroplast ~25, ruban noir ~470), voir test_suiveur
+#define SEUIL_LIGNE          700     // milieu blanc/noir (coroplast ~25, ruban noir ~470), voir test_suiveur
 #define GAIN_SUIVEUR         1.0f    // force de la correction (plus haut = tourne plus fort)
 #define DUREE_LIGNE_PERDUE   2000UL  // ms sans voir la ligne : ERREUR
 #define DELAI_RECHERCHE_LIGNE 500UL  // ms tout droit avant de chercher (ruban sur la ligne)
@@ -136,9 +151,8 @@
 #define CHEF_DEMO            2        // stub de commande : Patrick (2 boulettes, 2 tomates)
 #define DELAI_COMMANDE_DEMO  2000UL   // ms avant que le stub envoie la commande
 
-// TEMPORAIRE : en attendant le bras (module ingredients)
-#ifndef DUREE_PRISE_DEMO
-#define DUREE_PRISE_DEMO     3000UL   // ms sur une bonne station
+#ifndef DUREE_STUB_SPATULE
+#define DUREE_STUB_SPATULE   3000UL   // ms : le stub fait semblant de ramasser
 #endif
 
 #ifndef LOG_ACTIF
