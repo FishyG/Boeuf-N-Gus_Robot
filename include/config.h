@@ -33,17 +33,25 @@
 // =============================================================================
 // Parcours (A CONFIRMER avec le vrai parcours)
 // =============================================================================
-// Une station par ingredient. Seulement 2 couleurs, en alternance : la
-// couleur ne dit pas OU est le robot, arret_robot COMPTE les stations.
-// L'alternance sert de verification (meme couleur 2 fois = station manquee).
+// Parcours en BOUCLE. Le ruban JAUNE est le depart ET le client : le robot y
+// part, et apres le pain dessus il continue en avancant jusqu'au jaune pour
+// livrer. Il y attend qu'on prenne le burger.
+// Au demarrage : le robot sur le jaune, mais le CAPTEUR juste avant le ruban,
+// sur le plancher (couleur_init() y mesure la reference).
 //
-//   position :  0          1       2        3       4       5       6          7            8
-//   couleur  :  BLEU       ROUGE   BLEU     ROUGE   BLEU    ROUGE   BLEU       ROUGE        BLEU
-//   station  :  pain sous  viande  fromage  salade  tomate  oignon  cornichon  pain dessus  client
-#define NB_STATIONS        9
-#define POSITION_DEPART    -1  // -1 = le robot part AVANT la 1re station
+// Une station par ingredient, 2 couleurs en alternance : la couleur ne dit
+// pas OU est le robot, arret_robot COMPTE les stations. L'alternance sert de
+// verification (meme couleur 2 fois = station manquee).
+//
+//   position :  -1      0          1       2        3       4       5       6          7
+//   couleur  :  JAUNE   BLEU       ROUGE   BLEU     ROUGE   BLEU    ROUGE   BLEU       ROUGE
+//   station  :  depart  pain sous  viande  fromage  salade  tomate  oignon  cornichon  pain dessus
+//               client
+#define NB_STATIONS        8
+#define POSITION_DEPART    -1  // le ruban jaune
 
-#define COULEUR_STATION_PAIRE    COULEUR_BLEU   // positions 0, 2, 4, 6, 8
+#define COULEUR_DEPART           COULEUR_JAUNE
+#define COULEUR_STATION_PAIRE    COULEUR_BLEU   // positions 0, 2, 4, 6
 #define COULEUR_STATION_IMPAIRE  COULEUR_ROUGE  // positions 1, 3, 5, 7
 #define COULEUR_STATION(pos)     ((pos) % 2 == 0 ? COULEUR_STATION_PAIRE : COULEUR_STATION_IMPAIRE)
 
@@ -55,7 +63,7 @@
 #define POS_OIGNON       5
 #define POS_CORNICHON    6
 #define POS_PAIN_DESSUS  7
-#define POS_CLIENT       8
+#define POS_CLIENT       POSITION_DEPART
 
 // =============================================================================
 // Broches (A AJUSTER selon le cablage)
@@ -128,11 +136,13 @@
 #define COULEUR_GAIN          TCS34725_GAIN_60X
 
 // Reference mesuree au demarrage par couleur_init() : la surface sous le robot
-// (le plancher, avant la 1re station). Rien a calibrer a la main.
+// (le plancher, juste avant le ruban jaune). Rien a calibrer a la main.
 #define NB_MESURES_REFERENCE  10
 
 // Valeurs divisees par la reference : 1.0 = autant que le plancher.
 #define RAPPORT_MIN     1.10f  // ROUGE si rouge/bleu >= 1.10, BLEU si bleu/rouge >= 1.10
+#define VERT_SUR_BLEU_JAUNE  1.05f  // rouge/bleu >= RAPPORT_MIN ET vert/bleu >= 1.05 : JAUNE
+                                    // (test_trois_couleurs : rouge 0.98-0.99, jaune 1.10-1.33)
 #define LUMINOSITE_MIN  0.10f  // plus sombre que 10 % du plancher : ligne noire ou rien
 #define LECTURES_ANTIREBOND   3     // lectures identiques de suite avant de changer de couleur
 
@@ -156,8 +166,12 @@
 #define STUB_DUREE_SEGMENT   1500UL
 #define STUB_LARGEUR_STATION 300UL
 
+#ifndef CHEF_DEMO
 #define CHEF_DEMO            2        // stub de commande : Patrick (2 boulettes, 2 tomates)
-#define DELAI_COMMANDE_DEMO  2000UL   // ms avant que le stub envoie la commande
+#endif
+#ifndef DELAI_COMMANDE_DEMO
+#define DELAI_COMMANDE_DEMO  2000UL   // ms d'attente avant que le stub envoie la commande
+#endif
 
 #define DUREE_STUB_ASSIETTE  3000UL   // ms : le stub fait semblant que le client prend le burger
 #ifndef DUREE_STUB_SPATULE
