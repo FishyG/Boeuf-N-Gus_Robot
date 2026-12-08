@@ -17,13 +17,14 @@ void arret_init();
 // en arrivant sur une station, et compte la position : +1 en avancant,
 // -1 en reculant. Si la couleur n'est pas celle attendue (alternance
 // ROUGE/BLEU), une station a ete manquee et la position est corrigee.
+// Le ruban JAUNE (depart / client) : ignore en partant, arret en arrivant.
 bool arret_nouvelle_station(Couleur c, Sens sens);
 
 void arret_demarrer();
 
 bool arret_termine();
 
-// ING_AUCUN = tout est pris : aller livrer a POS_CLIENT.
+// ING_AUCUN = tout est pris : avancer (boucle) jusqu'au jaune, puis LIVRER.
 ActionStation arret_decider(Ingredient prochain);
 
 int8_t arret_position();
