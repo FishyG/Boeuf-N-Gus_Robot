@@ -4,14 +4,15 @@
 #include <LibRobus.h>
 
 #include "arret_robot.h"
+#include "assiette.h"
 #include "bouton.h"
 #include "commande.h"
 #include "config.h"
 #include "couleur.h"
 #include "ecran.h"
+#include "spatule.h"
 #include "suiveur_ligne.h"
 #include "del_rgb.h"
-#include "capteurIR_assiette.h"
 
 // L'enum Etat reste ici : aucun autre module n'en a besoin.
 enum Etat : uint8_t {
@@ -71,8 +72,12 @@ void etats_init() {
     ecran_init();
     bouton_init();
     del_init();
-    ASSiette_init();
-    changer_etat(ATTENTE_COMMANDE);
+    assiette_init();
+    if (spatule_init()) {
+        changer_etat(ATTENTE_COMMANDE);
+    } else {
+        changer_etat(ERREUR);
+    }
 }
 
 static bool gerer_pause() {
@@ -116,6 +121,7 @@ void etats_executer() {
                 case ACTION_LIVRER:
                     LOG("*** CLIENT : burger livre");
                     AX_BuzzerON(BIP_LIVRE_FREQ, BIP_LIVRE_DUREE);  // TEMPORAIRE (Christian)
+                    assiette_reset();
                     changer_etat(COMMANDE_PRETE);
                     break;
                 case ACTION_AVANCER:
@@ -159,27 +165,18 @@ void etats_executer() {
 
         case PRISE_INGREDIENT:
             del_afficher(DEL_PRISE);
-            // TODO(Lyevan)    : if (!ingredients_prendre(prochain_ingredient())) { changer_etat(ERREUR); break; }
-            if (millis() - t_entree < DUREE_PRISE_DEMO) break;  // TEMPORAIRE : pour bien voir
+            if(!spatule_ramasser()){
+                changer_etat(ERREUR);
+                break;
+            }
+
             nb_pris++;
             changer_etat(DECISION);  // le suivant est peut-etre a la meme station
             break;
 
         case COMMANDE_PRETE:
             del_afficher(DEL_PRET);
-
-            #if STUB_ASSIETTE
-                if(fausse_assiette()){
-                    changer_etat(ATTENTE_COMMANDE);
-                    faux_reset_assiette();
-                }
-            #endif
-            if(verif_ASSiette()) { // si le burger a ete pris par le client
-                changer_etat(ATTENTE_COMMANDE);
-                reset_assiette();
-            } 
-
-            if (millis() - t_entree >= DUREE_AFFICHAGE_PRET) changer_etat(ATTENTE_COMMANDE);
+            if (assiette_burger_pris()) changer_etat(ATTENTE_COMMANDE);
             break;
 
         case ERREUR:

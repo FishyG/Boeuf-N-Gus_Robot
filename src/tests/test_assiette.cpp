@@ -1,40 +1,29 @@
+// test_assiette.cpp - Test du capteur IR de l'assiette seul
+//   Affiche la valeur du capteur toutes les 500 ms.
+//   Poser le burger : "burger present". L'enlever : "burger pris".
+//   Bumper ARRIERE : reset, pour refaire le test.
+
 #include <LibRobus.h>
-#include "capteurIR_assiette.h"
-#include "types.h"
+#include "assiette.h"
 #include "config.h"
 
-static const uint8_t Pin_Capteur = PIN_INPUT_CAPTEUR;
-
-bool une_fois; // pour le test seulement
-
-void setup()
-{
-  BoardInit();
-  ASSiette_init();
-
-  une_fois = false;
+void setup() {
+    BoardInit();
+    assiette_init();
+    LOG("test_assiette : poser puis enlever le burger");
 }
 
+void loop() {
+    static unsigned long t_log = 0;
 
-void loop(){
-
-  if (verif_ASSiette()) { // si le burger a ete pris par le client
-
-    LOG("Capteur : ");
-    LOG(valeur);
-
-    while(ROBUS_IsBumper(REAR)) {
-      reset_assiette();
-      LOG("Reset de l'assiette poUr prochain test !");
-      LOG("Temps : ");
-      LOG(millis());
-      une_fois = false;
+    if (assiette_burger_pris()) LOG("*** Burger pris : test reussi");
+    if (ROBUS_IsBumper(REAR)) {
+        assiette_reset();
+        LOG("Reset");
+        delay(300);  // permis : test seulement, anti-rebond du bumper
     }
-
-  } else if (!une_fois) { // si le burger a ete pris par le robot
-
-    une_fois = true;
-    LOG("Capteur : ");
-    LOG(valeur);
-  } 
+    if (millis() - t_log >= 500) {
+        t_log = millis();
+        LOG_VAL("Capteur", assiette_valeur());
+    }
 }
