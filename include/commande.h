@@ -1,6 +1,7 @@
 #pragma once
+#include <LibRobus.h>
 #include "config.h"
-#include "types.h"
+#include "recettes.h"
 
 // Module commande : la manette lit une carte RFID et envoie par IR
 // (NEC, adresse ADRESSE_MANETTE) le numero du chef. Le robot retrouve la

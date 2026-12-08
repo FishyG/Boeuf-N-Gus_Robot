@@ -1,5 +1,5 @@
 #pragma once
-#include "types.h"
+#include "config.h"
 
 
 enum ActionStation : uint8_t {

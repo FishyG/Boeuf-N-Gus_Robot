@@ -1,6 +1,6 @@
 #pragma once
+#include <LibRobus.h>
 #include "config.h"
-#include "types.h"
 
 // Suiveur de ligne : 3 capteurs analogiques a l'avant (gauche, centre, droite).
 // Non bloquant : etats appelle suiveur_suivre() a chaque tour en DEPLACEMENT.

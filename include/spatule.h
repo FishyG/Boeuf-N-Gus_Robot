@@ -1,4 +1,5 @@
 #pragma once
+#include <LibRobus.h>
 #include "config.h"
 
 // Spatule : un moteur fait tourner une roue a 3 pattes. Chaque patte clique

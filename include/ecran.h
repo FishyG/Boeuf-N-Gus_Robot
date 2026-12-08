@@ -1,5 +1,8 @@
 #pragma once
 #include "config.h"
+#if !STUB_ECRAN
+#include <LiquidCrystal.h>
+#endif
 
 // Ecran LCD 16x4 : les yeux du robot. Non bloquant.
 

@@ -1,6 +1,7 @@
 // assiette.h - Capteur IR de l'assiette (Christopher Plantevin)
 #pragma once
-#include "types.h"
+#include <LibRobus.h>
+#include "config.h"
 
 void assiette_init();
 

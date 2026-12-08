@@ -5,7 +5,7 @@
 // ING_AUCUN complete les recettes plus courtes.
 // commande_recette() les retourne : on prend le pain du dessous en premier.
 // Le numero du chef (carte RFID) est la ligne + 1 : 1 = Bob ... 6 = Plankton.
-// Inclus seulement par commande.cpp.
+// Inclus seulement par commande.h.
 
 static const char* const NOMS_CHEFS[] = {"Bob", "Patrick", "Carlos", "Crab", "Sandy", "Plankton"};
 

@@ -1,6 +1,9 @@
 #pragma once
 #include "config.h"
-#include "types.h"
+#if !STUB_COULEUR
+#include <Adafruit_TCS34725.h>
+#include <Wire.h>
+#endif
 
 // Une mesure du capteur, pour le diagnostic (test_couleur).
 struct MesureCouleur {
