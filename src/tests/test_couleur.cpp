@@ -1,7 +1,8 @@
 // test_couleur.cpp - Programme de test du capteur de couleur
 // Affiche, toutes les NB_MESURES mesures, la moyenne des valeurs brutes, les
 // valeurs divisees par la reference et la couleur reconnue.
-// Demarrer le robot SUR LE PLANCHER : c'est la reference (1.0 / 1.0 / 1.0).
+// Reference : REF_PLANCHER (config.h). Sur le plancher, "/ plancher" doit donner
+// ~1.0 / 1.0 / 1.0 ; sinon, copier les valeurs "brut" du plancher dans REF_PLANCHER.
 //   - Sur une station ROUGE : rouge/bleu >= RAPPORT_MIN (config.h).
 //   - Sur une station BLEUE : rouge/bleu <= 1 / RAPPORT_MIN.
 //   - Sur le JAUNE (depart) : comme ROUGE, mais vert/bleu >= VERT_SUR_BLEU_JAUNE.

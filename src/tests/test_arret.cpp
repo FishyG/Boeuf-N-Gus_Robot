@@ -79,7 +79,7 @@ static void tester_depassement() {
 static void tester_jaune() {
     LOG("== Depart et retour au jaune ==");
     arret_init();
-    arret_nouvelle_station(COULEUR_AUCUNE, SENS_AVANT);  // capteur juste avant le jaune
+    arret_nouvelle_station(COULEUR_AUCUNE, SENS_AVANT);  // anti-rebond du capteur au demarrage
     arret_nouvelle_station(COULEUR_DEPART, SENS_AVANT);  // passe sur le jaune : ne compte pas
     LOG_VAL("sur le jaune (attendu -1)", arret_position());
     passer_une_station(SENS_AVANT);

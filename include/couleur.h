@@ -11,8 +11,8 @@ struct MesureCouleur {
     float rouge, vert, bleu;    // divisees par la reference : 1.0 = plancher
 };
 
-// Demarre le capteur et mesure le plancher sous le robot comme reference.
-// Appelee une fois par etats_init(), le robot pose sur le plancher.
+// Demarre le capteur. La reference du plancher est fixe (REF_PLANCHER, config.h) :
+// le robot peut demarrer n'importe ou. Appelee une fois par etats_init().
 void couleur_init();
 
 // Lit en continu la couleur sous le robot, filtree (anti-rebond) :

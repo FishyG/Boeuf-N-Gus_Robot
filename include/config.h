@@ -36,8 +36,6 @@
 // Parcours en BOUCLE. Le ruban JAUNE est le depart ET le client : le robot y
 // part, et apres le pain dessus il continue en avancant jusqu'au jaune pour
 // livrer. Il y attend qu'on prenne le burger.
-// Au demarrage : le robot sur le jaune, mais le CAPTEUR juste avant le ruban,
-// sur le plancher (couleur_init() y mesure la reference).
 //
 // Une station par ingredient, 2 couleurs en alternance : la couleur ne dit
 // pas OU est le robot, arret_robot COMPTE les stations. L'alternance sert de
@@ -135,9 +133,13 @@
 #define COULEUR_INTEGRATION   TCS34725_INTEGRATIONTIME_24MS  // une lecture = ~24 ms
 #define COULEUR_GAIN          TCS34725_GAIN_60X
 
-// Reference mesuree au demarrage par couleur_init() : la surface sous le robot
-// (le plancher, juste avant le ruban jaune). Rien a calibrer a la main.
-#define NB_MESURES_REFERENCE  10
+// Reference : le plancher de la piste, en valeurs brutes. FIXE : le robot peut
+// demarrer n'importe ou (le capteur sur le jaune ou non).
+// Mesure sur la piste (log test_boucle_bob). A remesurer si la piste ou
+// l'eclairage change : test_couleur, valeurs "brut" sur le plancher.
+#define REF_PLANCHER_R  3930
+#define REF_PLANCHER_G  4860
+#define REF_PLANCHER_B  5390
 
 // Valeurs divisees par la reference : 1.0 = autant que le plancher.
 #define RAPPORT_MIN     1.10f  // ROUGE si rouge/bleu >= 1.10, BLEU si bleu/rouge >= 1.10

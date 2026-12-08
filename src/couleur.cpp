@@ -59,8 +59,8 @@ bool couleur_mesurer(MesureCouleur& m) {
 
 #else
 // =============================================================================
-// 0. Au demarrage, mesure la surface sous le robot (le plancher) : reference.
-// 1. Lecture brute R, G, B, divisee par la reference (plancher = 1.0).
+// 1. Lecture brute R, G, B, divisee par la reference REF_PLANCHER (config.h) :
+//    plancher = 1.0.
 // 2. Rapport rouge / bleu : ROUGE si le rouge depasse le bleu de RAPPORT_MIN,
 //    BLEU si c'est l'inverse. Le plancher donne 1.0 : AUCUNE.
 // 3. Anti-rebond : LECTURES_ANTIREBOND lectures identiques avant de changer.
@@ -72,7 +72,7 @@ static const uint8_t NB_LECTURES_JETEES = 3;          // lectures incompletes ap
 
 static Adafruit_TCS34725 capteur(COULEUR_INTEGRATION, COULEUR_GAIN);
 
-static float ref_r = 1, ref_g = 1, ref_b = 1;  // plancher, mesure par couleur_init()
+static const float ref_r = REF_PLANCHER_R, ref_g = REF_PLANCHER_G, ref_b = REF_PLANCHER_B;
 
 static Couleur candidate = COULEUR_AUCUNE;  // derniere couleur classee
 static uint8_t nb_pareilles = 0;           // lectures identiques de suite
@@ -99,23 +99,11 @@ static Couleur filtrer(Couleur c) {
     return stable;
 }
 
-static void mesurer_reference() {
+static void jeter_premieres_lectures() {
     for (uint8_t i = 0; i < NB_LECTURES_JETEES; i++) {
         uint16_t mr, mg, mb, mc;
         capteur.getRawData(&mr, &mg, &mb, &mc);
     }
-    float r = 0, g = 0, b = 0;
-    for (uint8_t i = 0; i < NB_MESURES_REFERENCE; i++) {
-        uint16_t mr, mg, mb, mc;
-        capteur.getRawData(&mr, &mg, &mb, &mc);
-        r += mr;
-        g += mg;
-        b += mb;
-    }
-    ref_r = max(r / NB_MESURES_REFERENCE, 1.0f);
-    ref_g = max(g / NB_MESURES_REFERENCE, 1.0f);
-    ref_b = max(b / NB_MESURES_REFERENCE, 1.0f);
-    LOG(String("Reference plancher RGB ") + (int)ref_r + " " + (int)ref_g + " " + (int)ref_b);
 }
 
 void couleur_init() {
@@ -125,7 +113,8 @@ void couleur_init() {
         if (!trouve) delay(PAUSE_ESSAI);  // permis : au demarrage seulement
     }
     if (trouve) {
-        mesurer_reference();
+        jeter_premieres_lectures();
+        LOG(String("Reference plancher RGB ") + REF_PLANCHER_R + " " + REF_PLANCHER_G + " " + REF_PLANCHER_B);
     } else {
         LOG("ERREUR : capteur de couleur introuvable (I2C) : verifier SDA 20, SCL 21, 3.3V/5V, GND");
     }

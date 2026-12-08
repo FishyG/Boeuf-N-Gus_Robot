@@ -1,9 +1,9 @@
 // test_trois_couleurs.cpp - Le robot roule et reconnait ROUGE, BLEU et JAUNE
-// Demarrer le robot SUR LE PLANCHER : c'est la reference.
 //   Bumper AVANT   : demarrer / arreter (suit la ligne, lentement).
 //   Bumper ARRIERE : arreter.
 // A la fin de chaque ruban, une ligne resume ce qui a ete lu :
-//   Ruban JAUNE  12 lectures | rouge/bleu 1.15 a 1.19 | vert/bleu 1.09 a 1.13
+//   Ruban JAUNE  12 lectures | rouge/bleu 1.15 a 1.19 | vert/bleu 1.09 a 1.13 | brut 3904 3767 2795
+// "brut" = moyenne des valeurs brutes : sur le plancher, c'est REF_PLANCHER.
 // But : le vert/bleu du JAUNE reste au-dessus de VERT_SUR_BLEU_JAUNE (config.h)
 // et celui du ROUGE en dessous, partout sur la piste.
 
@@ -31,16 +31,25 @@ static Lue classer(const MesureCouleur& m) {
 static Lue ruban = LUE_AUCUNE;
 static uint16_t nb = 0;
 static float rb_min, rb_max, vb_min, vb_max;
+static float somme_r, somme_g, somme_b;
 
 static void commencer(Lue c, float rb, float vb) {
     ruban = c;
     nb = 0;
     rb_min = rb_max = rb;
     vb_min = vb_max = vb;
+    somme_r = somme_g = somme_b = 0;
 }
 
-static void ajouter(float rb, float vb) {
+static void ajouter(const MesureCouleur& m, float rb, float vb) {
+    if (nb == 0) {  // 1re lecture du ruban
+        rb_min = rb_max = rb;
+        vb_min = vb_max = vb;
+    }
     nb++;
+    somme_r += m.r;
+    somme_g += m.g;
+    somme_b += m.b;
     rb_min = min(rb_min, rb);
     rb_max = max(rb_max, rb);
     vb_min = min(vb_min, vb);
@@ -48,8 +57,8 @@ static void ajouter(float rb, float vb) {
 }
 
 static void afficher() {
-    if (ruban == LUE_AUCUNE) return;
-    Serial.print("Ruban ");
+    if (nb == 0) return;
+    Serial.print(ruban == LUE_AUCUNE ? "Plancher " : "Ruban ");
     Serial.print(NOMS[ruban]);
     Serial.print("  ");
     Serial.print(nb);
@@ -60,7 +69,13 @@ static void afficher() {
     Serial.print(" | vert/bleu ");
     Serial.print(vb_min);
     Serial.print(" a ");
-    Serial.println(vb_max);
+    Serial.print(vb_max);
+    Serial.print(" | brut ");
+    Serial.print((int)(somme_r / nb));
+    Serial.print(" ");
+    Serial.print((int)(somme_g / nb));
+    Serial.print(" ");
+    Serial.println((int)(somme_b / nb));
 }
 
 static bool appui(uint8_t bumper) {
@@ -106,5 +121,5 @@ void loop() {
         afficher();
         commencer(c, rb, vb);
     }
-    ajouter(rb, vb);
+    ajouter(m, rb, vb);
 }
