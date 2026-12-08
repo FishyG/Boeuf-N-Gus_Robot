@@ -32,44 +32,40 @@ LOG("DEL_INIT : LED RGB eteinte");
 
 void del_afficher(EtatDel etape)
 {
-
-
-  if (etape == DEL_ATTENTE)
+  if (etape == DEL_ATTENTE)  // turquoise
   {
-    digitalWrite(PIN_DEL_ROUGE, LOW);
-    digitalWrite(PIN_DEL_VERT, HIGH);
-    digitalWrite(PIN_DEL_BLEU, HIGH);
+    digitalWrite(PIN_DEL_ROUGE, HIGH);
+    digitalWrite(PIN_DEL_VERT, LOW);
+    digitalWrite(PIN_DEL_BLEU, LOW);
   }
 
-  if (etape == DEL_EN_ROUTE)
+  if (etape == DEL_EN_ROUTE)  // jaune
   {
     digitalWrite(PIN_DEL_ROUGE, LOW);
     digitalWrite(PIN_DEL_VERT, LOW);
     digitalWrite(PIN_DEL_BLEU, HIGH);
   }
 
-  if (etape == DEL_PRET)
+  if (etape == DEL_PRISE)  // bleu
   {
     digitalWrite(PIN_DEL_ROUGE, HIGH);
     digitalWrite(PIN_DEL_VERT, HIGH);
     digitalWrite(PIN_DEL_BLEU, LOW);
   }
 
-  if (etape == DEL_PRISE)
+  if (etape == DEL_PRET)  // vert
   {
     digitalWrite(PIN_DEL_ROUGE, HIGH);
     digitalWrite(PIN_DEL_VERT, LOW);
     digitalWrite(PIN_DEL_BLEU, HIGH);
   }
 
-  if (etape == DEL_ERREUR)
+  if (etape == DEL_ERREUR || etape == DEL_URGENCE)  // rouge
   {
     digitalWrite(PIN_DEL_ROUGE, LOW);
     digitalWrite(PIN_DEL_VERT, HIGH);
-    digitalWrite(PIN_DEL_BLEU, LOW);
+    digitalWrite(PIN_DEL_BLEU, HIGH);
   }
-
 }
-
 
 #endif
