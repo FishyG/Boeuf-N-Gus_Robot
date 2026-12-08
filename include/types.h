@@ -19,6 +19,7 @@ enum Couleur : uint8_t {
     COULEUR_AUCUNE = 0,
     COULEUR_ROUGE,
     COULEUR_BLEU,
+    COULEUR_JAUNE,  // depart et client
     NB_COULEURS
 };
 
@@ -37,16 +38,17 @@ struct Commande {
 
 
 enum EtatDel : uint8_t {
-    DEL_ATTENTE,
-    DEL_EN_ROUTE,
-    DEL_PRISE,
-    DEL_PRET,
-    DEL_ERREUR
+    DEL_ATTENTE,   // turquoise
+    DEL_EN_ROUTE,  // jaune
+    DEL_PRISE,     // bleu : assemblage
+    DEL_PRET,      // vert : attend qu'on prenne le burger
+    DEL_ERREUR,    // rouge
+    DEL_URGENCE    // rouge : bouton d'urgence (pause)
 };
 
 // Noms pour les logs, a garder dans le meme ordre que les enums.
 inline const char* nom_couleur(Couleur c) {
-    static const char* const NOMS[] = {"AUCUNE", "ROUGE", "BLEU"};
+    static const char* const NOMS[] = {"AUCUNE", "ROUGE", "BLEU", "JAUNE"};
     return c < NB_COULEURS ? NOMS[c] : "?";
 }
 
