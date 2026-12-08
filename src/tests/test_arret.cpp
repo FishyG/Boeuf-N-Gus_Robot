@@ -6,6 +6,7 @@
 // 2. Simule une station manquee : la position doit etre corrigee.
 // 3. Simule un arret un peu apres le ruban, puis une marche arriere : le robot
 //    repasse sur le meme ruban, qui ne doit pas compter.
+// 4. Part du JAUNE, fait la boucle jusqu'au JAUNE pour livrer, puis repart.
 
 #include <LibRobus.h>
 #include "arret_robot.h"
@@ -19,8 +20,9 @@ static const uint8_t NB = sizeof(RECETTE) / sizeof(RECETTE[0]);
 // Le robot quitte sa station (ligne) puis voit la couleur de la station suivante.
 static bool passer_une_station(Sens sens) {
     int8_t suivante = arret_position() + (sens == SENS_AVANT ? 1 : -1);
+    Couleur c = (suivante >= NB_STATIONS) ? COULEUR_DEPART : COULEUR_STATION(suivante);  // la boucle
     arret_nouvelle_station(COULEUR_AUCUNE, sens);
-    return arret_nouvelle_station(COULEUR_STATION(suivante), sens);
+    return arret_nouvelle_station(c, sens);
 }
 
 // Roule station par station tant que arret_decider() dit d'avancer ou de reculer.
@@ -44,7 +46,7 @@ static void tester_recette() {
         LOG_VAL("  arrive a", arret_position());
         LOG_VAL("  action", arret_nom_action(a));
     }
-    // Attendu : positions 0, 4, 1, 4, 1, 2, 7 (PRENDRE), puis 8 (LIVRER)
+    // Attendu : positions 0, 4, 1, 4, 1, 2, 7 (PRENDRE), puis -1 (LIVRER au jaune, en avancant)
 }
 
 static void tester_station_manquee() {
@@ -74,6 +76,22 @@ static void tester_depassement() {
     reculer_depuis_4(dessus, 3, "sur le ruban (attendu 3)");
 }
 
+static void tester_jaune() {
+    LOG("== Depart et retour au jaune ==");
+    arret_init();
+    arret_nouvelle_station(COULEUR_AUCUNE, SENS_AVANT);  // capteur juste avant le jaune
+    arret_nouvelle_station(COULEUR_DEPART, SENS_AVANT);  // passe sur le jaune : ne compte pas
+    LOG_VAL("sur le jaune (attendu -1)", arret_position());
+    passer_une_station(SENS_AVANT);
+    LOG_VAL("pain sous (attendu 0)", arret_position());
+    rouler(ING_TOMATE);
+    LOG_VAL("  livrer", arret_nom_action(rouler(ING_AUCUN)));
+    LOG_VAL("  au jaune (attendu -1)", arret_position());
+    arret_nouvelle_station(COULEUR_DEPART, SENS_AVANT);  // repart, toujours sur le jaune
+    passer_une_station(SENS_AVANT);
+    LOG_VAL("2e commande, pain sous (attendu 0)", arret_position());
+}
+
 void setup() {
     BoardInit();
 }
@@ -82,6 +100,7 @@ void loop() {
     tester_recette();
     tester_station_manquee();
     tester_depassement();
+    tester_jaune();
     LOG("-----");
     delay(10000);
 }
