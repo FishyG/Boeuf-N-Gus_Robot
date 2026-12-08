@@ -4,6 +4,7 @@
 // Demarrer le robot SUR LE PLANCHER : c'est la reference (1.0 / 1.0 / 1.0).
 //   - Sur une station ROUGE : rouge/bleu >= RAPPORT_MIN (config.h).
 //   - Sur une station BLEUE : rouge/bleu <= 1 / RAPPORT_MIN.
+//   - Sur le JAUNE (depart) : comme ROUGE, mais vert/bleu >= VERT_SUR_BLEU_JAUNE.
 //   - Sur la ligne et le sol : "reconnue : AUCUNE".
 
 #include <LibRobus.h>
