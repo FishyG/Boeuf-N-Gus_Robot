@@ -1,7 +1,5 @@
 #include "bouton.h"
 
-#include <Arduino.h>
-
 #if STUB_BOUTON
 void bouton_init() {}
 bool bouton_appuye() { return false; }

@@ -1,5 +1,3 @@
-#include <LibRobus.h>
-
 #include "etats.h"
 
 void setup() {

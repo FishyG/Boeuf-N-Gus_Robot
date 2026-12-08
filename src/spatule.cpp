@@ -1,5 +1,4 @@
 #include "spatule.h"
-#include <LibRobus.h>
 
 #if STUB_SPATULE
 bool spatule_init() { return true; }

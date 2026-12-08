@@ -5,7 +5,6 @@
 
 #include <LibRobus.h>
 #include "bouton.h"
-#include "config.h"
 
 void setup() {
     BoardInit();

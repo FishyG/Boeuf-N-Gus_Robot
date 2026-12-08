@@ -1,7 +1,5 @@
 #include "suiveur_ligne.h"
 
-#include <LibRobus.h>
-
 #if STUB_SUIVEUR
 // Fausse version : pas de moteurs. Le stub du capteur de couleur "roule".
 void suiveur_init() {}

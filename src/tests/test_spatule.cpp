@@ -6,8 +6,6 @@
 // temps entre clics affiches au demarrage et ajuster MARGE_GRAND_ECART (config.h).
 
 #include <LibRobus.h>
-
-#include "config.h"
 #include "spatule.h"
 
 static int nb_tours = 0;

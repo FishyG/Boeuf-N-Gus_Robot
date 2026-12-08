@@ -1,15 +1,11 @@
 #include "ecran.h"
 
-#include <Arduino.h>
-
 #if STUB_ECRAN
 void ecran_init() {}
 void ecran_animer() {}
 void ecran_dormir() {}
 
 #else
-#include <LiquidCrystal.h>
-
 static LiquidCrystal lcd(PIN_LCD_RS, PIN_LCD_EN, PIN_LCD_D4, PIN_LCD_D5, PIN_LCD_D6, PIN_LCD_D7);
 
 // Une ligne = 16 caracteres : chaque image efface la precedente, sans clear().

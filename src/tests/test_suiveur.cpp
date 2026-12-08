@@ -12,8 +12,6 @@
 // Ne pas soulever le robot pendant la calibration.
 
 #include <LibRobus.h>
-
-#include "config.h"
 #include "suiveur_ligne.h"
 
 static bool en_route = false;

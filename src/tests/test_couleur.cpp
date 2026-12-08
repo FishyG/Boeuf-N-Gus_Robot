@@ -7,8 +7,6 @@
 //   - Sur la ligne et le sol : "reconnue : AUCUNE".
 
 #include <LibRobus.h>
-
-#include "config.h"
 #include "couleur.h"
 
 static const uint8_t NB_MESURES = 30;

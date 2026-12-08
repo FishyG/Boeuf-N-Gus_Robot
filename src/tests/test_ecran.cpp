@@ -6,7 +6,6 @@
 
 #include <LibRobus.h>
 #include <LiquidCrystal.h>
-#include "config.h"
 #include "ecran.h"
 
 static void afficher_lignes() {

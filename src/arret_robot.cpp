@@ -1,9 +1,5 @@
 #include "arret_robot.h"
 
-#include <Arduino.h>
-
-#include "config.h"
-
 static const int8_t HORS_PARCOURS = -2;
 
 static Couleur derniere_couleur = COULEUR_AUCUNE;

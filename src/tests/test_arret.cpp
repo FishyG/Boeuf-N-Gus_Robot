@@ -8,9 +8,7 @@
 //    repasse sur le meme ruban, qui ne doit pas compter.
 
 #include <LibRobus.h>
-
 #include "arret_robot.h"
-#include "config.h"
 
 
 // Recette de Patrick, ordre de prise (du bas vers le haut)

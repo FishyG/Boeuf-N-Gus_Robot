@@ -7,9 +7,7 @@
 //   bumper GAUCHE  : remise a zero (position -1, avant la 1re station)
 
 #include <LibRobus.h>
-
 #include "arret_robot.h"
-#include "config.h"
 #include "couleur.h"
 
 

@@ -1,7 +1,5 @@
 // assiette.cpp - Capteur IR de l'assiette (Christopher Plantevin)
 #include "assiette.h"
-#include <LibRobus.h>
-#include "config.h"
 
 #if STUB_ASSIETTE
 // Le client prend le burger DUREE_STUB_ASSIETTE ms apres assiette_reset().

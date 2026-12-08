@@ -1,9 +1,5 @@
 #include "commande.h"
 
-#include <LibRobus.h>
-
-#include "recettes.h"
-
 const char* commande_nom_chef(int chef) {
     return (chef >= 1 && chef <= NB_CHEFS) ? NOMS_CHEFS[chef - 1] : "?";
 }

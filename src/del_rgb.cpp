@@ -1,6 +1,4 @@
 #include "del_rgb.h"
-#include <LibRobus.h>
-#include "config.h"
 
 #if STUB_DEL
 // Fausse version : affiche l'etat seulement quand il change.

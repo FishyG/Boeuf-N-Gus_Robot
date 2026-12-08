@@ -5,7 +5,6 @@
 
 #include <LibRobus.h>
 #include "assiette.h"
-#include "config.h"
 
 void setup() {
     BoardInit();

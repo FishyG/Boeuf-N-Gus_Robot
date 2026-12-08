@@ -1,7 +1,5 @@
 #include "couleur.h"
 
-#include <Arduino.h>
-
 #if STUB_COULEUR
 // =============================================================================
 // Fausse version (stub) : simule le parcours de config.h
@@ -61,8 +59,6 @@ bool couleur_mesurer(MesureCouleur& m) {
 //    BLEU si c'est l'inverse. Le plancher donne 1.0 : AUCUNE.
 // 3. Anti-rebond : LECTURES_ANTIREBOND lectures identiques avant de changer.
 // =============================================================================
-#include <Adafruit_TCS34725.h>
-#include <Wire.h>
 
 static const uint8_t NB_ESSAIS_DEMARRAGE = 5;        // le capteur repond parfois en retard
 static const unsigned long PAUSE_ESSAI = 50;          // ms entre deux essais

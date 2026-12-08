@@ -1,7 +1,5 @@
 #include <LibRobus.h>
 #include "del_rgb.h"
-#include "types.h"
-#include "config.h"
 
 
 

@@ -5,9 +5,7 @@
 // sont affiches aussi.
 
 #include <LibRobus.h>
-
 #include "commande.h"
-#include "config.h"
 
 void setup() {
     BoardInit();
