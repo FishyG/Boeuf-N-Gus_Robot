@@ -64,6 +64,12 @@ bool arret_nouvelle_station(Couleur c, Sens sens) {
         vu_aucune = false;
         vu_ruban = false;
     }
+    if (c == COULEUR_DEPART) {  // le ruban jaune : ne compte pas en partant
+        bool arrive = position != POSITION_DEPART && c != derniere_couleur;
+        derniere_couleur = c;
+        if (arrive) position = POSITION_DEPART;
+        return arrive;
+    }
     bool ignore = ruban_quitte(c);
     if (c == COULEUR_AUCUNE) {
         derniere_couleur = COULEUR_AUCUNE;
@@ -95,7 +101,9 @@ bool arret_termine() {
 }
 
 ActionStation arret_decider(Ingredient prochain) {
-    if (prochain == ING_AUCUN) return aller_vers(POS_CLIENT, ACTION_LIVRER);
+    if (prochain == ING_AUCUN) {  // la boucle ramene au jaune
+        return position == POS_CLIENT ? ACTION_LIVRER : ACTION_AVANCER;
+    }
     return aller_vers(position_de(prochain), ACTION_PRENDRE);
 }
 
