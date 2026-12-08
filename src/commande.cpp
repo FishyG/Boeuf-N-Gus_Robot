@@ -21,20 +21,27 @@ static void afficher(int chef, const Commande& c) {
 
 #if STUB_COMMANDE
 // =============================================================================
-// Fausse version : la recette de CHEF_DEMO arrive DELAI_COMMANDE_DEMO apres le
-// demarrage, une seule fois. Pas besoin de manette.
+// Fausse version : la recette de CHEF_DEMO arrive apres DELAI_COMMANDE_DEMO ms
+// d'attente, en boucle. Pas besoin de manette.
+// etats appelle commande_lire_ir() seulement en ATTENTE_COMMANDE, a chaque
+// tour : si les appels se sont arretes (le robot faisait la commande), le
+// chrono repart a zero.
 // =============================================================================
-static unsigned long t_init = 0;
-static bool envoyee = false;
+static const unsigned long PAUSE_APPELS = 200;  // ms sans appel : le robot n'attendait pas
+static unsigned long t_attente = 0;
+static unsigned long t_appel = 0;
 
 void commande_init() {
-    t_init = millis();
-    envoyee = false;
+    t_attente = t_appel = millis();
 }
 
 int commande_lire_ir() {
-    if (envoyee || millis() - t_init < DELAI_COMMANDE_DEMO) return -1;
-    envoyee = true;
+    unsigned long maintenant = millis();
+    if (maintenant - t_appel > PAUSE_APPELS) t_attente = maintenant;
+    t_appel = maintenant;
+    if (maintenant - t_attente < DELAI_COMMANDE_DEMO) return -1;
+    t_attente = maintenant;
+    LOG("[stub] commande envoyee");
     return CHEF_DEMO;
 }
 
