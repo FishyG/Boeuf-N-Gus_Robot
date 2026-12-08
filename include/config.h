@@ -25,6 +25,9 @@
 #ifndef STUB_DEL
 #define STUB_DEL 0
 #endif
+#ifndef STUB_ASSIETTE
+#define STUB_ASSIETTE 0  // 1 : le client prend le burger apres DUREE_STUB_ASSIETTE
+#endif
 
 
 // =============================================================================
@@ -66,7 +69,7 @@
 #define PIN_LIGNE_GAUCHE  A1
 #define PIN_LIGNE_CENTRE  A2
 #define PIN_LIGNE_DROITE  A3
-#define PIN_BOUTON        A0
+#define PIN_BOUTON        38   // A0 est pris par le capteur de l'assiette
 #define BOUTON_ACTIF      HIGH
 // Ecran LCD 16x4, mode 4 bits.
 // Pas 50 a 53 : bus SPI des encodeurs de LibRobUS (ENCODER_Read).
@@ -91,7 +94,6 @@
 #ifndef DUREE_ARRET
 #define DUREE_ARRET         500UL   // ms d'arret a chaque station
 #endif
-#define DUREE_AFFICHAGE_PRET 3000UL
 #define DUREE_ANTI_REBOND    30UL
 
 // Bips (TEMPORAIRE : en attendant les DEL de Christian)
@@ -141,6 +143,12 @@
 #define  PIN_DEL_BLEU   33
 #define  PIN_DEL_VERT   11
 
+// =============================================================================
+// Capteur IR de l'assiette (Christopher)
+// =============================================================================
+#define PIN_CAPTEUR_ASSIETTE  0      // ROBUS_ReadIR(0) = A0
+#define SEUIL_ASSIETTE        500    // au-dessus : burger sur l'assiette
+#define PERIODE_ASSIETTE      10UL   // ms entre deux lectures
 
 // =============================================================================
 // Reglages des stubs
@@ -151,6 +159,7 @@
 #define CHEF_DEMO            2        // stub de commande : Patrick (2 boulettes, 2 tomates)
 #define DELAI_COMMANDE_DEMO  2000UL   // ms avant que le stub envoie la commande
 
+#define DUREE_STUB_ASSIETTE  3000UL   // ms : le stub fait semblant que le client prend le burger
 #ifndef DUREE_STUB_SPATULE
 #define DUREE_STUB_SPATULE   3000UL   // ms : le stub fait semblant de ramasser
 #endif

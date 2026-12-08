@@ -4,6 +4,7 @@
 #include <LibRobus.h>
 
 #include "arret_robot.h"
+#include "assiette.h"
 #include "bouton.h"
 #include "commande.h"
 #include "config.h"
@@ -71,6 +72,7 @@ void etats_init() {
     ecran_init();
     bouton_init();
     del_init();
+    assiette_init();
     if (spatule_init()) {
         changer_etat(ATTENTE_COMMANDE);
     } else {
@@ -119,6 +121,7 @@ void etats_executer() {
                 case ACTION_LIVRER:
                     LOG("*** CLIENT : burger livre");
                     AX_BuzzerON(BIP_LIVRE_FREQ, BIP_LIVRE_DUREE);  // TEMPORAIRE (Christian)
+                    assiette_reset();
                     changer_etat(COMMANDE_PRETE);
                     break;
                 case ACTION_AVANCER:
@@ -173,8 +176,7 @@ void etats_executer() {
 
         case COMMANDE_PRETE:
             del_afficher(DEL_PRET);
-            // A DECIDER : attendre le capteur IR "burger ramasse" plutot qu'une duree.
-            if (millis() - t_entree >= DUREE_AFFICHAGE_PRET) changer_etat(ATTENTE_COMMANDE);
+            if (assiette_burger_pris()) changer_etat(ATTENTE_COMMANDE);
             break;
 
         case ERREUR:
