@@ -2,16 +2,16 @@
 
 #if STUB_COULEUR
 // =============================================================================
-// Fausse version (stub) : simule le parcours de config.h
+// Fausse version (stub) : simule le parcours de config.h, en boucle
 //
-//   depart --(SEGMENT)-- [station 0] --(SEGMENT)-- [station 1] -- ...
+//   [JAUNE] --(SEGMENT)-- [station 0] -- ... -- [station 7] --(SEGMENT)-- [JAUNE]
 //
 // La position "x" du robot est mesuree en ms de roulage. Elle n'avance que
 // pendant que couleur_lire() est appelee sans pause (le robot roule), dans le
 // sens donne par couleur_stub_sens().
 // =============================================================================
 static const unsigned long PAUSE_MAX = 50;  // ms : au-dela, le robot etait arrete
-static const long X_MAX = (long)(NB_STATIONS + 1) * STUB_DUREE_SEGMENT;
+static const long TOUR = (long)(NB_STATIONS + 1) * STUB_DUREE_SEGMENT;
 
 static long x = 0;
 static Sens sens_stub = SENS_AVANT;
@@ -21,15 +21,21 @@ static long centre_station(int8_t pos) {
     return (long)(pos + 1) * STUB_DUREE_SEGMENT;
 }
 
+static bool sur(long position, long centre) {
+    long d = labs(position - centre);
+    return min(d, TOUR - d) <= (long)STUB_LARGEUR_STATION / 2;
+}
+
 static Couleur couleur_en(long position) {
+    if (sur(position, centre_station(POSITION_DEPART))) return COULEUR_DEPART;
     for (int8_t pos = 0; pos < NB_STATIONS; pos++) {
-        if (labs(position - centre_station(pos)) <= (long)STUB_LARGEUR_STATION / 2) return COULEUR_STATION(pos);
+        if (sur(position, centre_station(pos))) return COULEUR_STATION(pos);
     }
     return COULEUR_AUCUNE;
 }
 
 void couleur_init() {
-    x = centre_station(POSITION_DEPART);
+    x = centre_station(POSITION_DEPART);  // sur le jaune
     sens_stub = SENS_AVANT;
     t_dernier = millis();
 }
@@ -43,7 +49,7 @@ Couleur couleur_lire() {
     long dt = maintenant - t_dernier;
     t_dernier = maintenant;
     if (dt < (long)PAUSE_MAX) x += (sens_stub == SENS_AVANT) ? dt : -dt;
-    x = constrain(x, 0L, X_MAX);
+    x = (x % TOUR + TOUR) % TOUR;
     return couleur_en(x);
 }
 
@@ -74,7 +80,9 @@ static Couleur stable = COULEUR_AUCUNE;     // couleur retournee
 
 static Couleur classer(const MesureCouleur& m) {
     if (max(m.rouge, max(m.vert, m.bleu)) < LUMINOSITE_MIN) return COULEUR_AUCUNE;
-    if (m.rouge >= RAPPORT_MIN * m.bleu) return COULEUR_ROUGE;
+    if (m.rouge >= RAPPORT_MIN * m.bleu) {
+        return (m.vert >= VERT_SUR_BLEU_JAUNE * m.bleu) ? COULEUR_JAUNE : COULEUR_ROUGE;  // le jaune a aussi du vert
+    }
     if (m.bleu >= RAPPORT_MIN * m.rouge) return COULEUR_BLEU;
     return COULEUR_AUCUNE;  // blanc, gris, ou couleur pas assez franche
 }
