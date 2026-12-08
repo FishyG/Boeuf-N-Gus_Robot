@@ -73,6 +73,7 @@ static bool gerer_pause() {
         if (en_pause) {
             suiveur_arreter();
             ecran_dormir();
+            del_afficher(DEL_URGENCE);
         } else {
             t_entree = millis();
         }
@@ -146,6 +147,7 @@ void etats_executer() {
         }
 
         case ARRET_STATION:
+            del_afficher(DEL_EN_ROUTE);  // apres une pause, la DEL revient au jaune
             if (arret_termine()) changer_etat(DECISION);
             break;
 
@@ -162,7 +164,10 @@ void etats_executer() {
 
         case COMMANDE_PRETE:
             del_afficher(DEL_PRET);
-            if (assiette_burger_pris()) changer_etat(ATTENTE_COMMANDE);
+            if (assiette_burger_pris()) {
+                LOG("*** Burger ramasse : attente de la prochaine commande");
+                changer_etat(ATTENTE_COMMANDE);
+            }
             break;
 
         case ERREUR:
